@@ -21,7 +21,7 @@
 
 | 工單編號 | 負責專職組 | 任務摘要 | 分支名稱 | 目前狀態 | 交接對象 / 備註 |
 |---|---|---|---|---|---|
-| **`SHOWDOWN-AB` (Shader)** | **Gemini 動作與技能特效組** | 依 `CHAR_AB_SHOWDOWN_SPEC.md` 實作 `assets/shaders/showdown/` 3 支核心 Shader（`anime_3d_char`、`outline_ro_fine`、`building_25d_lit`） | `feat/showdown-ab-shaders` | `已派發開工` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`（勿合併 `main`） |
+| **`SHOWDOWN-AB` (Shader)** | **Gemini 動作與技能特效組** | 依 `CHAR_AB_SHOWDOWN_SPEC.md` 實作 `assets/shaders/showdown/` 3 支核心 Shader（`anime_3d_char`、`outline_ro_fine`、`building_25d_lit`） | `feat/showdown-ab-shaders` | `已完工待質檢合入` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`；3 支商業級 Shader 通過 `--import --quit` 及 Vulkan 實機臉部／陰影／淡出目檢 |
 | **`SHOWDOWN-AB` (美術2D)** | **Codex 美術圖片組** | 轉製 Banana 7 圖＋產出 2D 空手 5 方向走路/攻擊精靈與雙武器（`char_2d/`）＋3D 臉部與服裝手繪 UV 貼圖 | `feat/showdown-ab-art`（Worktree） | `已派發開工` | Thread `01a242c9-46f3-7000-986f-bdfb15a9e273` |
 | **`SHOWDOWN-AB` (Blender 3D+舞台)** | **Codex 系統工程組** | Blender 4.5 建模蒙皮 `heroine_3d.glb`＋3D 雙武器＋「選 1」公會屋隱形長陰影＋3D 樹幹葉叢舞台＋6 張實機對比圖 | `feat/showdown-ab-sys`（Worktree） | `已派發開工` | Thread `01a242c9-6719-7660-b719-e4048a127aeb` |
 | **`DEMO-STYLE-B` ＋ `AUDIO-001`** | **Codex 三專職組 ＋ 動作組** | 版本 B 鐘樓樣板間（`1cbe919`）與 11 段寫實音效試聽包（`2c003f1`）均已交付驗收，音效待製作人挑選編號 | `feat/demo-style-b-codex` 等 | `已完成待選音，暫緩合併` | — |
@@ -38,8 +38,13 @@
 - **交接給下一組**：請各組隨時先讀此檔了解前後進度；動作組於主目錄 `feat/action-ro-4slots` 作業，Codex 各組一律使用 `git worktree` 避免分支衝突，完工後更新本看板並回報總調度（`1fef88d6-79a2-4afc-a3f2-e618c4334cac`）。
 
 ### 2. 動作設計與技能特效組（Gemini）
-- **目前進度**：`TASK-001C` 完整方案已獲總調度核准開工（含 `enemy_visuals.gd` `#2A1F2D` 細描邊統一），正在 `feat/action-ro-4slots` 實作並跑三關卡驗收。
-- **交接事項**：建議 Codex 在 `TASK-001B` 更新 `pixel_mat.gd` 描邊色為 `#2A1F2D`、在 `TASK-001A` 確認地表貼圖 `.import` 啟用 `mipmaps/generate=true`（已同步列入 `TO_CODEX.md`）。
+- **目前進度**：
+  - `SHOWDOWN-AB` (Shader) 已於 `feat/showdown-ab-shaders` 完工並通過 `--import --quit`（`EXIT=0`）與 Vulkan Forward+ 實機 Shader 編譯／實圖驗證：
+    - `assets/shaders/showdown/anime_3d_char.gdshader`：二次元潔淨賽璐珞著色（`1/PI` 曝光校準保留暖杏膚色與腮紅、不泛白）；`is_face = true` 平滑臉部法線徹底消除醜陋鼻影，且完整接收外部建築長陰影 `ATTENUATION`（進影變暗、出影受光）；鎧甲／髮絲／武器帶細緻高光與 `rim_strength` 柔和邊緣光。
+    - `assets/shaders/showdown/outline_ro_fine.gdshader`：暖褐 `#4A352E` 細緻外框（`outline_width = 0.008`），使用 `MODELVIEW_NORMAL_MATRIX`、Z 向微抑制防止五官與薄刃穿模，並具透視／正交視距自適應縮放。
+    - `assets/shaders/showdown/building_25d_lit.gdshader`：讓 `guild_hall.png` 插畫立牌自然融入 3D 光影＋保留暖黃窗格微自發光，支援人物繞至屋後時 `fade_alpha` 的 1px 細密 Bayer 抖動半透明淡出。
+  - 先前完成分支：`TASK-001C`（`feat/action-ro-4slots`, `5fe6b8d`）與 `DEMO-STYLE-B`（`feat/demo-style-b-shaders`, `6497608`）依指示暫緩合併。
+- **交接事項**：`feat/showdown-ab-shaders` 待質檢整合；提醒系統組若需共用 `swaying_foliage.gdshader` / `heroine_25d_lit.gdshader` / `storybook_terrain.gdshader`，需從 `feat/demo-style-b-shaders`（`6497608`）一併整合（目前 `main` 尚無 `assets/shaders/demo_b/`）。
 
 ### 3. 劇情與整體玩法設計組（Gemini）
 - **目前進度**：待命中。

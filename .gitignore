@@ -1,25 +1,39 @@
-# Godot 4.2+ specific ignores
-~*.dll
-
-# Godot 4+ specific ignores
+# Godot 4
 .godot/
-.nomedia
-
-# Godot-specific ignores
-.import/
-export.cfg
-export_credentials.cfg
-*.tmp
-
-# Imported translations (automatically generated from CSV files)
 *.translation
+export_presets.cfg
+.import/
 
-# Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
-
-# Export outputs
+# Build & Exports
+build/
+exports/
 *.exe
-# Uncomment if your project does not version PCK files as runtime dependencies.
-# *.pck
+*.pck
+*.dll
+*.so
+*.dylib
+!啟動試玩.bat
+
+# Go Backend Build Artifacts
+server/bin/
+server/tmp/
+*.test
+*.out
+
+# Logs, Temp & Backups
+*.tmp
+*.log
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets & Credentials (Never commit!)
+.env
+.env.*
+*.env
+*token*
+*secret*
+*credential*
+*.pem
+*.key

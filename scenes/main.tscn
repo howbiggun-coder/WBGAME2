@@ -1,0 +1,78 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/iso_camera.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="3_wb"]
+[ext_resource type="Script" path="res://scripts/entities/vfx_manager.gd" id="4_vfx"]
+[ext_resource type="Script" path="res://scripts/entities/player.gd" id="5_plr"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/ui/equipment_panel.gd" id="7_eq"]
+[ext_resource type="Script" path="res://scripts/ui/npc_dialog_panel.gd" id="8_npc"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="PixelViewContainer" type="SubViewportContainer" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="PixelViewport" type="SubViewport" parent="PixelViewContainer"]
+handle_input_locally = false
+msaa_3d = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="IsoCamera" type="Camera3D" parent="PixelViewContainer/PixelViewport"]
+script = ExtResource("2_cam")
+
+[node name="WorldBuilder" type="Node3D" parent="PixelViewContainer/PixelViewport"]
+script = ExtResource("3_wb")
+
+[node name="VfxManager" type="Node3D" parent="PixelViewContainer/PixelViewport"]
+script = ExtResource("4_vfx")
+
+[node name="LootRoot" type="Node3D" parent="PixelViewContainer/PixelViewport"]
+
+[node name="EnemiesRoot" type="Node3D" parent="PixelViewContainer/PixelViewport"]
+
+[node name="Player" type="CharacterBody3D" parent="PixelViewContainer/PixelViewport"]
+script = ExtResource("5_plr")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="HudLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_hud")
+
+[node name="EquipmentPanel" type="Control" parent="HudLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_eq")
+
+[node name="NpcDialogPanel" type="Control" parent="HudLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_npc")

@@ -56,6 +56,23 @@
 
 ---
 
+## 三之二、實測驗證之 RO 簡潔提示詞標準模板（給 Codex 美術圖片組必用！）
+
+製作人已於 Google Flow（Nano Banana 2.1）實測產出 7 張完全對齊經典 RO 靈魂的精品參考圖（全部歸檔於 [docs/references/banana_pack/](file:///f:/WBGAME2/docs/references/banana_pack/)），**Codex 美術圖片組以後產圖請直接採用以下精簡核心句型（不要再堆砌過多互相打架的形容詞）**：
+
+1. **角色 5 方向精靈（參考樣本：`knight_5dir.jpg`、`RO_BANANA_SPRITE_ANCHOR.jpg`）**：
+   > `Ragnarok Online style character concept art sprite set, isometric 2.5D classic MMORPG pixel anime character design, cute chibi [CHARACTER/OUTFIT/POSE], retro pixel art aesthetic, isolated on pure solid flat white background (#FFFFFF), STRICTLY NO ground shadow, NO headgear, NO cape, NO text`
+2. **歐式奇幻建築概念／立牌圖（參考樣本：`guild_hall.jpg`）**：
+   > `Ragnarok Online style game asset, isometric 2.5D cozy fantasy [BUILDING], weathered stone foundation, slate-blue tiled roof, hand-drawn anime MMORPG aesthetic, isolated on pure solid flat white background (#FFFFFF), STRICTLY NO text, NO letters, NO UI`
+3. **3D 起伏地形無縫草地貼圖（參考樣本：`grass_olive.jpg`，嚴禁寫 `isometric`）**：
+   > `Seamless tileable flat top-down 2.5D Ragnarok Online style grassy meadow ground texture, classic MMORPG pixel anime aesthetic, desaturated natural olive-green and mossy meadow grass with tiny soil flecks, completely uniform flat ambient daylight, STRICTLY NO isometric angle, NO cast shadow, NO vignette, NO text, square 1:1`
+4. **3D 樹幹用透空濃密葉叢貼片（參考樣本：`leaf_cluster_a.jpg`、`leaf_cluster_b.jpg`）**：
+   > `Ragnarok Online style game foliage asset, isolated single lush green deciduous tree leaf cluster canopy spray for 3D tree assembly, rich layered olive-green and sunlit sage foliage, classic 2.5D MMORPG pixel anime art, centered on pure solid flat white background (#FFFFFF), STRICTLY NO tree trunk, NO ground, NO cast shadow, NO text, square 1:1`
+5. **山坡用透空立體野花草叢貼片（參考樣本：`wildflower_a.jpg`、`wildflower_b.jpg`）**：
+   > `Ragnarok Online style game prop asset, isolated single cluster of lush meadow wildflower bush and tall grass blades, delicate pastel yellow and white blossoms with deep green leaves, classic 2.5D MMORPG pixel anime sprite art, centered on pure solid flat white background (#FFFFFF), STRICTLY NO ground tile, NO cast shadow, NO text, square 1:1`
+
+---
+
 ## 四、產圖後 5 項強制目檢打回標準（缺一不可）
 
 Codex 美術組每產出一張圖，必須先自我目檢並交由 Gemini 質檢員覆核；符合以下任一條立即打回重做：

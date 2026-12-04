@@ -21,13 +21,13 @@
 
 | 工單編號 | 負責專職組 | 任務摘要 | 分支名稱 | 目前狀態 | 交接對象 / 備註 |
 |---|---|---|---|---|---|
-| **`DEMO-STYLE-B` (Shader)** | **Gemini 動作與技能特效組** | 依 `DEMO_STYLE_B_SPEC.md` 實作 `assets/shaders/demo_b/` 下 5 支繪本光影／微風／2.5D 收影 Shader | `feat/demo-style-b-shaders` | `已完工待整合`（`6497608`） | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`（GPU 實機編譯＋陰影驗證過關） |
-| **`DEMO-STYLE-B` (美術+系統)** | **Codex 美術圖片組 ＋ 系統工程組** | 依 `STYLE_B_ANCHOR.jpg` 與 `HEROINE_STYLE_ANCHOR.jpg`（左款）製作極小實機樣板間（鐘樓/山坡/樓梯/搖曳花草/虛擬太陽長陰影） | `feat/demo-style-b-codex`（Worktree） | `執行中（美術 16 圖已產出）` | 透過 `WBGAME2 Codex 總指揮` 拆分專職對話並提交於獨立 worktree |
-| **`ART-PROMPT-001`** | **Gemini 美術提示詞總監（Flow 生圖專用）** | 統籌全遊戲人物／武器／4 掛點裝備／道具／場景之 Google Flow 英文生圖 Prompt 與總分類菜單（`docs/art_prompts/`） | `main`（純提示詞文件） | `已就位，已產出總分類菜單` | ID: `0d717ed5-ec2c-45d5-b09f-d78e4cbf170a`（`00_MASTER_ART_CATALOG.md`） |
-| **`TASK-AUDIO-001`** | **Codex 音效音樂組** | 依 `ADR-009` 寫實風格製作第一批候選試聽包（狼叫/鳥鳴/腳步/揮劍）存於 `assets/audio/sfx/preview/` | `feat/codex-audio-realistic-001`（Worktree） | `已派發開工（`bd01ea1`）` | 產出試聽清單交製作人親自試聽拍板 |
-| **`TASK-001A/B/C`** | **各組（基礎 RO 高清版）** | A(`9cd6d7d`)＋B(`f196b57`)＋C(`5fe6b8d`) 已通過 `QA-001` 整合審查 | `feat/codex-art-ro-task001` 等 | `已完成審查，暫緩合併` | 待 `DEMO-STYLE-B` 樣板間經製作人拍板後決定是否整併 |
+| **`SHOWDOWN-AB` (Shader)** | **Gemini 動作與技能特效組** | 依 `CHAR_AB_SHOWDOWN_SPEC.md` 實作 `assets/shaders/showdown/` 3 支核心 Shader（`anime_3d_char`、`outline_ro_fine`、`building_25d_lit`） | `feat/showdown-ab-shaders` | `已派發開工` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`（勿合併 `main`） |
+| **`SHOWDOWN-AB` (美術2D)** | **Codex 美術圖片組** | 轉製 Banana 7 圖＋產出 2D 空手 5 方向走路/攻擊精靈與雙武器（`char_2d/`）＋3D 臉部與服裝手繪 UV 貼圖 | `feat/showdown-ab-art`（Worktree） | `已派發開工` | Thread `01a242c9-46f3-7000-986f-bdfb15a9e273` |
+| **`SHOWDOWN-AB` (Blender 3D+舞台)** | **Codex 系統工程組** | Blender 4.5 建模蒙皮 `heroine_3d.glb`＋3D 雙武器＋「選 1」公會屋隱形長陰影＋3D 樹幹葉叢舞台＋6 張實機對比圖 | `feat/showdown-ab-sys`（Worktree） | `已派發開工` | Thread `01a242c9-6719-7660-b719-e4048a127aeb` |
+| **`DEMO-STYLE-B` ＋ `AUDIO-001`** | **Codex 三專職組 ＋ 動作組** | 版本 B 鐘樓樣板間（`1cbe919`）與 11 段寫實音效試聽包（`2c003f1`）均已交付驗收，音效待製作人挑選編號 | `feat/demo-style-b-codex` 等 | `已完成待選音，暫緩合併` | — |
+| **`ART-PROMPT-001`** | **Gemini 美術提示詞總監（Flow 生圖專用）** | 吸收 `RO_BANANA_SPRITE_ANCHOR.jpg` 並統籌 Flow 一鍵複製方框（`docs/art_prompts/`） | `main` | `待命中（第 1 批已完成）` | ID: `0d717ed5-ec2c-45d5-b09f-d78e4cbf170a` |
 | **`TASK-000`** | **Gemini 劇情與整體玩法組** | 待命中（待接手設計職業體系、主城～野外世界觀與自動掛機券數值） | — | `待命中` | ID: `a252866e-70c6-40cb-a1e2-7857cd001e64` |
-| **`QA-001`** | **Gemini Codex 對接與質檢組** | 待命中（剛完成 `TASK-001` 三合一質檢，準備接手整合審查 `DEMO-STYLE-B`） | — | `待命中` | ID: `701e0106-4a7a-40c4-97ee-91ad2f3e351e` |
+| **`QA-001`** | **Gemini Codex 對接與質檢組** | 待命中（待接手審查 `SHOWDOWN-AB` A vs B 三合一整合成果） | — | `待命中` | ID: `701e0106-4a7a-40c4-97ee-91ad2f3e351e` |
 
 ---
 

@@ -4,6 +4,26 @@
 
 ---
 
+### [APPROVED / 製作人最新最高優先] `SHOWDOWN-AB`：2D 上限 (A) vs Blender 4.5 3D 上限 (B) 實機對決樣板間
+
+- **狀態**：`製作人正式拍板啟動（取代舊草稿階段，全力對決角色 A vs B 上限並驗證「選 1」公會屋立牌舞台！）`
+- **背景與重要肯定**：
+  1. 製作人已鎖定 **「鏡頭與建築＝選 1」**（固定 45° 等角可縮放視角＋真 3D 起伏地形石階＋手繪建築立牌配隱形 3D 陰影投影盒與地基碰撞體）。
+  2. 製作人對 Codex 團隊剛做出 `DEMO-STYLE-B` 鐘樓場景的能力高度肯定，並決定將剛驗證成功的 **Banana 精簡 RO 提示詞模板**（已更新入 [07_ART_AND_IMAGE_GEN_SPEC.md](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) 三之二節與 [docs/references/banana_pack/](file:///f:/WBGAME2/docs/references/banana_pack/)）交給 Codex 美術組使用！
+  3. 完整鎖死契約書見：**[CHAR_AB_SHOWDOWN_SPEC.md](file:///f:/WBGAME2/docs/design/CHAR_AB_SHOWDOWN_SPEC.md)**（必讀！）。
+- **分派明細（嚴守各自專職對話、目錄白名單與獨立 Worktree）**：
+  1. **`WBGAME2 美術圖片組`（Thread `01a242c9-46f3-7000-986f-bdfb15a9e273`，Worktree `../WBGAME2-wt-showdown-art`，分支 `feat/showdown-ab-art`）**：
+     - 依 `CHAR_AB_SHOWDOWN_SPEC.md` 第二、三、四節：
+       - 將製作人 7 張 `docs/references/banana_pack/` 精品圖潔淨去背／轉為規範 PNG 存入 `assets/textures/showdown/` 與 `assets/sprites/showdown/`（`grass_olive.png`、`guild_hall.png`、`leaf_cluster_a/b.png`、`wildflower_a/b.png`）。
+       - 套用 `07` 號新增 Banana 簡潔模板產出配套 `tree_bark_ro.png`、`cobble_plaza_ro.png`、`stone_stair_ro.png`。
+       - **方案 A（2D 上限）全套資產**（`assets/sprites/showdown/char_2d/` ＋ `rig_anchors.json`）：5 方向（0°/45°/90°/135°/180°）**空手**精緻 RO 女騎士（待機＋4 格走路＋3 格三拍揮砍攻擊），以及獨立透明去背的銀紋長劍 `weapon_sword_2d.png` 與武士刀 `weapon_katana_2d.png`，證明 2D 也能完美換裝武士刀與流暢攻走！
+       - **方案 B（3D 貼圖）**：產出 `assets/textures/showdown/char_3d/heroine_face.png`（512×512）與 `heroine_outfit.png`（1024×1024）供系統組 Blender 4.5 模型貼皮。
+  2. **`WBGAME2 系統工程組`（Thread `01a242c9-6719-7660-b719-e4048a127aeb`，Worktree `../WBGAME2-wt-showdown-sys`，分支 `feat/showdown-ab-sys`）**：
+     - 呼叫本機已安裝之 **`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`** 以自動化 Python 腳本建置真正雕塑級 3.3 頭身二次元 3D 女騎士 `assets/models/showdown/heroine_3d.glb`（平滑細分頭身＋多片立體長髮＋百褶裙＋骨骼 `Armature`＋`WeaponHand.R` 掛點＋`Idle`/`Walk`/`Attack` 三段平滑動畫），以及 3D 銀紋劍 `weapon_sword_3d.glb` 與 3D 武士刀 `weapon_katana_3d.glb`（**嚴禁再用 Godot 方塊圓球充數！**）。
+     - 建置獨立舞台場景 `scenes/char_ab_showdown.tscn`、`scripts/world/char_ab_showdown.gd`、`試看_2D與3D角色上限對決.bat`：用製作人 Banana 公會屋配隱形 3D 陰影投影盒與碰撞體＋屋後淡出、3D 彎曲樹幹配 16～24 片 `leaf_cluster_b.png`、自然橄欖綠起伏草坡與石階，實現 `[T]` 同步轉圈看每一面、`[Q]/[E]` 切角、`[1]` 走路、`[2]` 攻擊、`[K]` 換武士刀、`[L]` 轉太陽，並在隔離整合副本接上 Gemini Shader（`assets/shaders/showdown/*.gdshader`）通過 `--import --quit` 與 `-- --verify-showdown-ab` 6 張實機圖目檢！
+
+---
+
 ### [APPROVED / 製作人最新最高優先] `DEMO-STYLE-B` ＋ `TASK-AUDIO-001` ＋ 開設 3 專職分工
 
 - **狀態**：`製作人正式拍板最高優先啟動`（原 `TASK-001` 分支暫緩合併，先全力做出版本 B 繪本高精細極小樣板間＋寫實音效第一批試聽包給製作人驗收！）

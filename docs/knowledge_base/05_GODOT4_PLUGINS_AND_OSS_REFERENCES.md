@@ -4,16 +4,19 @@
 
 ---
 
-## 一、Godot 4 推薦外掛與引入時機
+## 一、本專案已安裝之 Godot 4 核心外掛（`res://addons/`）
 
-| 外掛名稱 | 性質與用途 | 引入時機 | 安裝注意與避坑 |
+本專案已預先將以下開發與發行所需外掛安裝至 `addons/` 並驗證與 Godot 4.7.2 相容性，各專職組可依職責直接使用：
+
+| 外掛名稱 | 版本 | 安裝路徑 | 用途與負責組別 |
 |---|---|---|---|
-| **目前（階段 0～2）** | **維持 0 第三方外掛（純淨原生 Godot 4）** | 現在 | 原生引擎最穩定、啟動最快、AI 協作除錯無盲區 |
-| **Dialogue Manager 3** | 分支劇情對話、任務條件判斷、觸發獎勵回呼（純文字腳本） | **階段 3（大量 NPC 與劇情任務時）** | 純文字對話檔完美支援 Git Diff，避免視覺化節點圖混亂 |
-| **LimboAI** | C++ 高效能行為樹（Behavior Tree）＋ 狀態機 Dock | **階段 3（做 3 隻以上多階段複雜 Boss 時）** | 目前早期少數 Boss 用簡單狀態機即可；Boss 機制複雜後再引入 |
-| **ProtonScatter** | 程序化散布森林、花草、碎石，快速鋪大野外地圖 | **階段 3（量產 3～5 張大型野外地圖時）** | 適合鋪裝飾物，不要把主戰場碰撞障礙物隨意亂散布 |
-| **GodotSteam** | Steamworks SDK 綁定（登入 Ticket、內購、成就、好友） | **階段 4（Steam 整合與 Playtest 前）** | 需搭配對應 Godot 版本的預編譯 GDExtension，獨立 Autoload 封裝 |
-| **Godot Jolt** | 高穩定性 3D 物理引擎 | 僅於出現穿牆或大量物理碰撞抖動時選配 | 確認與當前 Godot 4.7 版本原生整合／外掛相容性後再啟用 |
+| **EffekseerForGodot4** | `v1.80.5.1` | `addons/effekseer` | 動作特效組：華麗大招、魔法陣、刀光 Ribbon 與 3D 模型粒子（必先讀 `06B` 教程） |
+| **Phantom Camera** | `v0.12.1.1` | `addons/phantom_camera` | 動作特效組 / 系統工程組：平滑跟隨鏡頭、大招特寫微拉近與方向性震屏 |
+| **Dialogue Manager 3** | `v4.2.0` | `addons/dialogue_manager` | 劇情玩法組 / 系統工程組：純文字腳本式 NPC 分支對話與任務條件觸發 |
+| **LimboAI** | `v1.8.1` | `addons/limboai` | 動作與 Boss AI 工程：C++ 高效能行為樹（Behavior Tree）與狀態機 |
+| **GodotSteam** | `v4.24` | `addons/godotsteam` | 系統工程組（階段 4）：Steam Auth 登入驗票、Steam 內購、成就與好友 |
+
+> *(若日後出現大型野外大量花草散布需求，可視情況選配 `ProtonScatter`；物理碰撞若需強化可選配 `Godot Jolt`。)*
 
 ---
 

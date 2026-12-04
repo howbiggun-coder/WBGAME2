@@ -17,7 +17,9 @@
   └── 動作與技能特效組 (Gemini 新對話 2)             └── Codex 系統工程組 (程式/DB/Go/Steam)
 ```
 
-- **單一協調窗口**：由 **Gemini 本對話（總指揮）** 與 **Codex 對接對話（`[WBGAME2] Codex 總指揮對接與質檢`）** 透過 [TO_CODEX.md](file:///f:/WBGAME2/docs/handoff/TO_CODEX.md) 與 [FROM_CODEX.md](file:///f:/WBGAME2/docs/handoff/FROM_CODEX.md) 對接 **`WBGAME2 Codex 總指揮`**。
+- **單一協調窗口（全面走 Windows App 可視化路線）**：
+  - Codex 端一律透過 **Windows App 內的 `WBGAME2 Codex 總指揮` 對話**進行調度與回報，**嚴禁在背景靜默呼叫 `codex.exe` CLI**，確保製作人能在 Windows App 裡全程看見每一步討論與派工進度。
+  - 由 **Gemini 本對話（總指揮）** 與 **Codex 對接對話（`[WBGAME2] Codex 總指揮對接與質檢`）** 透過 [TO_CODEX.md](file:///f:/WBGAME2/docs/handoff/TO_CODEX.md) 與 [FROM_CODEX.md](file:///f:/WBGAME2/docs/handoff/FROM_CODEX.md) 對接 **`WBGAME2 Codex 總指揮`**。
 - **Codex 內部隔離調度**：`WBGAME2 Codex 總指揮` 收到工單後，拆成子任務分派給底下三個 **絕對不越界** 的專職人員（美術、音訊、工程），各子任務只向 `WBGAME2 Codex 總指揮` 匯報，統一收斂後由總指揮寫入 `FROM_CODEX.md` 回報 Gemini。
 
 ---

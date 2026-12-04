@@ -19,7 +19,8 @@
 | **04** | **Steam F2P 營運與防通膨法則** | GodotSteam 避坑、Steam Auth Ticket 防免洗掛機、水龍頭/排水口防通膨、自動掛機券取捨平衡與發行時間軸 | [04_STEAM_F2P_ECONOMY_AND_LAUNCH.md](file:///f:/WBGAME2/docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md) |
 | **05** | **Godot 4 外掛與開源專案參考** | Dialogue Manager 3 / LimboAI / GodotSteam 分階段引入時機、rAthena / Nakama / SpacetimeDB 借鏡與測試指令 | [05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md](file:///f:/WBGAME2/docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md) |
 | **06** | **Godot 4 技能特效與華麗演出** | **勘誤 Niagara（UE 專屬）**，詳解 Godot 4 弧面刀光、3 階色帶＋UV 侵蝕、GPUParticles3D、Bloom 與 `EffekseerForGodot4` | [06_VFX_AND_STYLIZED_SKILLS.md](file:///f:/WBGAME2/docs/knowledge_base/06_VFX_AND_STYLIZED_SKILLS.md) |
-| **07** | **圖像生成與 RO 質感美術死規則** | **Codex 美術組必守憲法**：場景/角色/怪物/頭像/圖示規格、固定 Prompt 模板、負面清單與 5 項打回標準 | [07_ART_AND_IMAGE_GEN_SPEC.md](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) |
+| **06B** | **動作設計與技能特效強制實戰教程** | **動作組構思前必讀**：Effekseer API、Phantom Camera、四階段施工技藝與 5 項檢查清單 | [06B_EFFEKSEER_AND_VFX_TUTORIAL.md](file:///f:/WBGAME2/docs/knowledge_base/06B_EFFEKSEER_AND_VFX_TUTORIAL.md) |
+| **07** | **圖像生成與 RO 質感美術死規則** | **Codex 美術組必守憲法**：場景/角色/怪物/4掛點外觀/圖示規格、固定 Prompt 模板與 5 項打回標準 | [07_ART_AND_IMAGE_GEN_SPEC.md](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) |
 
 ---
 

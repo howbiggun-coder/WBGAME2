@@ -24,6 +24,9 @@
 - **Codex 音效音樂組（只能處理音訊）**：`assets/audio/bgm/`、`assets/audio/sfx/`、`scripts/autoload/sfx_manager.gd`。
 - **Codex 系統工程組（除上列外之程式、UI、DB、Go、Steam）**：`scripts/autoload/game_state.gd`、`data_loader.gd`、`scripts/ui/`、`scripts/world/`、`scripts/entities/player.gd`、`enemy_base.gd`、`database/schema/`、`server/`、`scenes/`（嚴禁碰動作特效、劇情設定與圖像/音訊檔）。
 
+- **單一可視化協作路線**：所有 Codex 派工一律透過 **Codex Windows App（`WBGAME2 Codex 總指揮`）** 進行，讓製作人全程看得見進度；**嚴禁使用背景 CLI 偷跑**。
+- **RO 4 掛點外觀規則（死規則）**：一般身體防具（衣服／褲子／鞋子）只加數值、**不改變職業固定服裝外觀**；只有 **①武器、②頭上、③臉上、④背上（披肩/翅膀）** 四部位即時變外觀。且裝備與場景必須帶精緻手繪線條修飾，**嚴禁做成麥塊純色方塊**。
+
 ---
 
 ## 三、禁止憑感覺開發：任務對應必讀知識庫
@@ -36,9 +39,10 @@
 | 資料庫、裝備實例、防複製、抽卡保底、掛機券 | `docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md` |
 | 戰鬥手感、連招、頓幀、判定盒、Boss AI、2.5D 渲染 | `docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md` |
 | Steamworks、F2P 商城、防通膨經濟、商店頁與發售 | `docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md` |
-| Godot 4 外掛選型與開源專案參考（rAthena / Nakama） | `docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md` |
+| Godot 4 已安裝外掛清單與開源專案參考 | `docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md` |
 | **Godot 4 技能特效管線（無 Niagara，用原生 Shader / Effekseer）** | `docs/knowledge_base/06_VFX_AND_STYLIZED_SKILLS.md` |
-| **圖像生成不走樣死規則（場景/角色/怪物/圖示）** | `docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md` |
+| **【動作特效組構思前必讀】動作＋Effekseer 強制實戰教程** | `docs/knowledge_base/06B_EFFEKSEER_AND_VFX_TUTORIAL.md` |
+| **圖像生成不走樣死規則（場景/角色/怪物/4掛點/圖示）** | `docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md` |
 
 ---
 

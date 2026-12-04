@@ -1,0 +1,80 @@
+# WBGAME2 — 全專案總導覽、拍板決議與關鍵字喚醒索引（PROJECT_MASTER_INDEX.md）
+
+> **用途**：本文件是 `WBGAME2` 的 **單一決策總表與抗遺忘入口**。任何已拍板的方向、跨階段技術預留（例如三端同服、角色位面與畫圖規格、4 掛點外觀）、或暫存待辦需求，皆集中於此；只要在對話中提及對應關鍵字，即可立刻喚醒並對齊，不再顧此失彼。
+
+---
+
+## 一、文件總架構與單一事實來源地圖
+
+| 層級 | 文件名稱 | 職責定位 | 維護者／更新時機 |
+|---|---|---|---|
+| **最高憲法** | [AGENTS.md](file:///f:/WBGAME2/AGENTS.md) | 視覺錨點、分工紅線、三關卡驗收、文件防失憶紀律 | 總架構／規則變動時更新 |
+| **總索引（本檔）** | [PROJECT_MASTER_INDEX.md](file:///f:/WBGAME2/docs/PROJECT_MASTER_INDEX.md) | 已拍板決議（ADR）、關鍵字喚醒表、暫存未來需求庫、定期盤點 SOP | 總調度／每次拍板或里程碑結束 |
+| **製作總藍圖** | [DEVELOPMENT_BLUEPRINT.md](file:///f:/WBGAME2/docs/DEVELOPMENT_BLUEPRINT.md) | 6 階段開發路線、系統架構圖、商業模式、三端與資料驅動框架 | 總架構／各階段架構定案時同步 |
+| **地圖施工總表** | [WORLD_MAP_CONSTRUCTION_PLAN.md](file:///f:/WBGAME2/docs/WORLD_MAP_CONSTRUCTION_PLAN.md) | 分區（Zone）規劃、連通動線、美術與怪物資產清單、施工狀態 | 總調度＋劇情玩法組／每張圖推進時 |
+| **即時交接看板** | [PROJECT_HANDOFF_BOARD.md](file:///f:/WBGAME2/docs/handoff/PROJECT_HANDOFF_BOARD.md) | 全組進行中工單、分支名稱、交接事項之唯一即時進度表 | 全體專職組／每次開工或完工必更 |
+| **分工與 Codex 規範** | [TEAM_DIVISION_AND_CODEX_RULES.md](file:///f:/WBGAME2/docs/TEAM_DIVISION_AND_CODEX_RULES.md) | 目錄白名單、分支保護、Codex 雙向協作規則 | 總架構 |
+| **本地實戰知識庫** | `docs/knowledge_base/01 ~ 07` | 連線同步、DB 防複製、戰鬥手感、Steam F2P、外掛、Effekseer 教程、RO 產圖規範 | 動工前必讀對應手冊 |
+
+---
+
+## 二、已拍板核心決議鎖定表（ADR-001 ～ ADR-008）
+
+| 編號 | 主題 | 製作人已拍板定案內容（不可擅自推翻） | 依據文件 |
+|---|---|---|---|
+| **`ADR-001`** | **唯一視覺標準** | **RO 式高精細微像素手繪 2.5D**：正常距離柔和順眼無鋸齒，放大近看保留一點手工微像素筆觸；禁用粗大積木/8-bit 馬賽克與麥塊純色方塊；服飾與建築必須有精緻手繪線條修飾＋柔深紫褐細外框 `#2A1F2D`。 | [RO_STYLE_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/RO_STYLE_ANCHOR.jpg)、[07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) |
+| **`ADR-002`** | **RO 4 掛點外觀鐵律** | 角色穿戴 **6 格數值裝備**（頭、臉、衣、褲、鞋、披風），但 **身體防具（衣／褲／鞋）只加數值、維持該職業精緻固定服裝**；唯有解鎖商城「限定角色／限定造型」才整套替換。場上即時視覺變化僅限 **①武器、②頭上（頭飾）、③臉上（面具）、④背上（披肩／翅膀）**。 | [AGENTS.md](file:///f:/WBGAME2/AGENTS.md)、[07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) |
+| **`ADR-003`** | **角色位面與製作路線（路線 B）** | 採用 **3D 場景 ＋ 2.5D 風格化輕量低模 3D 角色＋手繪微像素展開貼圖＋細外框**：支援 360° 無限位面轉向、單一新角核心僅需 **3 張圖**（三視圖設定稿＋1024×1024 服裝展開貼圖＋256×256 頭像），4 掛點全角共用。因表現層與邏輯已分離，**保留未來視試玩結果改走「純 2D 5 方向精靈（8 位面實畫 5 面）」之替換彈性**。 | [07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md)、[03 戰鬥與 2.5D](file:///f:/WBGAME2/docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md) |
+| **`ADR-004`** | **操作手感與動作特效紀律** | **LOL 右鍵移動 / 左鍵普攻 ＋ Q/W/E/R 派生連招 ＋ Space 閃避取消後搖**。嚴守「先純動作剪影、後判定與特效」：普攻 3 拍維持 1:1 武器比例、無軟鞭延遲；大招允許自由誇張變形；特效走 Godot 原生 Shader ＋ 已預裝之 `EffekseerForGodot4`（禁用不屬於 Godot 的 Unreal Niagara）。 | [06B 實戰教程](file:///f:/WBGAME2/docs/knowledge_base/06B_EFFEKSEER_AND_VFX_TUTORIAL.md)、[05 外掛清單](file:///f:/WBGAME2/docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md) |
+| **`ADR-005`** | **伺服器與網路架構** | **不走 Steam P2P**；採 **自建 Go 權威分圖（Zone-based）伺服器 ＋ AOI 視野分區 ＋ PostgreSQL ＋ Redis**，目標單服承載 1,000～2,000 人；客戶端透過 `OfflineSim / OnlineWS` 抽象層切換單機與連線。 | [01 連線與同步](file:///f:/WBGAME2/docs/knowledge_base/01_NETCODE_AND_MMO_SYNC.md)、[02 資料庫與防複製](file:///f:/WBGAME2/docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md) |
+| **`ADR-006`** | **Steam＋iOS＋Android 三端同服預留** | **不拆成三個伺服器**！第一階段先跑通 Steam PC＋Go 伺服器，並從 DB 與協定預留三端同服：**①總帳號 `account_id` 綁定多平台登入（預留 `steam`/`apple`/`google`）**、**②各平台走官方金流（Steam Wallet / Apple IAP / Google Play）**、**③道具與角色互通，儲值付費鑽按來源隔離記帳**、**④JSON 數值熱更＋大版本三端審核後手動同步發布**、**⑤手機版僅替換左下搖桿與技能 UI 輸入層**。 | [DEVELOPMENT_BLUEPRINT.md](file:///f:/WBGAME2/docs/DEVELOPMENT_BLUEPRINT.md)、`PARK-001` |
+| **`ADR-007`** | **商業化與內容尺度** | **F2P 免費遊玩**＋原神式限定角色外觀保底抽卡＋**有捨有得「自動掛機券」**＋打怪刷 6 格數值裝。審美偏二次元女性角色為主、18+ 成年向，容許曖昧與成熟死亡因果張力，**嚴禁斷肢濺血畫面**。 | [04 Steam 與經濟](file:///f:/WBGAME2/docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md)、[AGENTS.md](file:///f:/WBGAME2/AGENTS.md) |
+| **`ADR-008`** | **多 Agent 協作與防撞閉環** | **Gemini 總調度（`1fef88d6-79a2-4afc-a3f2-e618c4334cac`）**統一派工與收件。Gemini 專職組走 `send_message`；Codex 透過 `codex queue --thread` 直連 **Codex Windows App** 並由 `rollout-*.jsonl`＋定時巡檢自動收件。多組並行一律強制 **`git worktree`** 防撞；任何分支未經三關卡驗收與核准嚴禁合併 `main`。 | [TEAM_DIVISION_AND_CODEX_RULES.md](file:///f:/WBGAME2/docs/TEAM_DIVISION_AND_CODEX_RULES.md)、全域 `GEMINI.md` |
+
+---
+
+## 三、關鍵字喚醒檢索表（Keyword Routing Index）
+
+> **使用規則**：只要製作人或任何 Agent 在對話中提到左欄任一關鍵字，**必須先打開對應檔案確認已拍板決議與暫存規格，再回答或動手實作**。
+
+| 當對話提到這些關鍵字 | 必查文件／對應章節 | 必須立刻想起的核心要點 |
+|---|---|---|
+| **iOS、Android、手機版、三端同服、跨平台、蘋果登入、儲值、App Store** | 本檔 `ADR-006`、`PARK-001`、`PARK-002`、[DEVELOPMENT_BLUEPRINT.md](file:///f:/WBGAME2/docs/DEVELOPMENT_BLUEPRINT.md) | **三端同服不拆服**：總帳號綁多平台、各走各家金流、付費鑽來源隔離、JSON 熱更＋Manual Release 同步、手機僅換輸入 UI。 |
+| **位面、5 方向、8 位面、2D 還是 3D、畫幾張圖、立繪、三視圖** | 本檔 `ADR-003`、`PARK-003`、[07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) | 經典 RO 8 位面實畫 5 面；目前採路線 B（輕量 3D＋手繪微像素貼圖＋`#2A1F2D` 細框），單角 3 張核心圖，保留改純 2D 視覺層彈性。 |
+| **4 掛點、換裝、身體防具、衣服、頭飾、面具、披肩、武器外觀** | 本檔 `ADR-002`、`PARK-004`、[07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) | 6 格裝備照加數值，但**衣服/褲子/鞋子鎖定職業固定服裝**；只即時換 **武器／頭上／臉上／背上**；限定角色才整套換。 |
+| **畫風、RO、微像素、馬賽克、麥塊、外框、mipmap、建築貼圖** | 本檔 `ADR-001`、[RO_STYLE_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/RO_STYLE_ANCHOR.jpg)、[07 產圖規範](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) | 遠看柔和無鋸齒、近看微像素手工筆觸、`filter_linear_mipmap`、`#2A1F2D` 細框、禁用麥塊純色方塊。 |
+| **動作、普攻、連招、QWER、頓幀、打擊感、特效、Effekseer、大招** | 本檔 `ADR-004`、[03 戰鬥設計](file:///f:/WBGAME2/docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md)、[06 特效管線](file:///f:/WBGAME2/docs/knowledge_base/06_VFX_AND_STYLIZED_SKILLS.md)、[06B 實戰教程](file:///f:/WBGAME2/docs/knowledge_base/06B_EFFEKSEER_AND_VFX_TUTORIAL.md) | 先純動作剪影、後判定特效；普攻 1:1 不放大武器不軟鞭；開招前必讀 `06B` 教程。 |
+| **伺服器、P2P、Go、WebSocket、AOI、延遲、壓測、多人連線** | 本檔 `ADR-005`、[01 連線與同步](file:///f:/WBGAME2/docs/knowledge_base/01_NETCODE_AND_MMO_SYNC.md) | Go 權威分圖＋AOI＋客戶端移動預測；階段 1 先做最小雙開同步，階段 2 千人機器人壓測。 |
+| **資料庫、PostgreSQL、裝備 UID、防複製、抽卡、保底、掛機券、經濟** | 本檔 `ADR-007`、[02 DB 與防複製](file:///f:/WBGAME2/docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md)、[04 Steam 與經濟](file:///f:/WBGAME2/docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md)、[001_init_mmo_schema.sql](file:///f:/WBGAME2/database/schema/001_init_mmo_schema.sql) | 數值全進 `database/gamedata/*.json`；不可堆疊裝備必帶 `instance_uid`；商城與掛機券由後端結算。 |
+| **地圖、世界觀、主城、草原、祭壇、傳送門、施工表、練功圖** | [WORLD_MAP_CONSTRUCTION_PLAN.md](file:///f:/WBGAME2/docs/WORLD_MAP_CONSTRUCTION_PLAN.md) | 檢視 `ZONE-01 ~ ZONE-06` 分區規劃、傳送門動線、資產接用狀態與單張地圖施工檢核表。 |
+| **Codex、派工、交接、worktree、質檢、QA、排程** | 本檔 `ADR-008`、[PROJECT_HANDOFF_BOARD.md](file:///f:/WBGAME2/docs/handoff/PROJECT_HANDOFF_BOARD.md)、[TO_CODEX.md](file:///f:/WBGAME2/docs/handoff/TO_CODEX.md)、[FROM_CODEX.md](file:///f:/WBGAME2/docs/handoff/FROM_CODEX.md) | `codex queue` 直連桌面 App、強制 `git worktree`、完工自動收件＋交 `QA-001` 審查。 |
+
+---
+
+## 四、暫存未來需求庫（Parking Lot — 已決定原則、後續階段落地）
+
+> **目的**：現在暫時用不到、但已經講好規格的設計全存在這裡，避免現在提前過度設計，也保證未來進入該階段時立刻撿起來用。
+
+| 暫存編號 | 需求項目 | 觸發啟用時機 | 具體實作備忘（到時候照此接續） |
+|---|---|---|---|
+| **`PARK-001`** | **Steam + iOS + Android 三端同服帳號與金流擴展** | 進入藍圖「階段 1（DB/Go 設計）＆ 階段 4+（上架擴展）」 | • DB 新增 `account_auth_providers(account_id, provider='steam'/'apple'/'google', provider_uid)` 與 `paid_currency_ledger(platform_source)`<br>• 商品表依平台切分 SKU；iOS 必備 Sign in with Apple<br>• 版本發布走三端審查過後「手動同步發布（Manual Release）」 |
+| **`PARK-002`** | **手機版雙手操作輸入層（虛擬搖桿＋技能盤）** | Steam PC 版與 Go 伺服器穩定後（第二階段雙端移植） | • 在不更動 `player.gd` 核心邏輯與 Go 封包格式前提下，新增觸控螢幕 UI 輸入適配（左下移動搖桿＋右下普攻／QWER／閃避＋自動鎖敵輔助） |
+| **`PARK-003`** | **純 2D 5 方向精靈表現層替換預案** | 若製作人驗收完 `TASK-001` 高清效果後決定改採經典純 2D 紙片角色 | • 保留 `player.gd`、`GameState` 與全系統不變，僅重寫 `player_visual.gd` / `enemy_visuals.gd` 為 Billboard / `Sprite3D` 5 方向精靈＋4 掛點圖層 |
+| **`PARK-004`** | **接用 `TASK-001A` 建築木石貼圖與 4 掛點圖示** | `TASK-001`（A+B+C）質檢合併進 `main` 後之 **`TASK-002`** | • 將 `building_timber.png`、`building_limestone.png` 套入 `world_builder.gd` 小鎮屋舍／城牆／柱飾（徹底移除純色方塊感）<br>• 將 `equipment_attachment_icons.png` 四象限圖示與「僅 4 掛點變外觀」說明接入 `equipment_panel.gd` |
+| **`PARK-005`** | **冷匯入 `GodotSteam` 編輯器更新器報錯與 `ObjectDB` 警告追蹤** | `QA-001` 與系統組下輪清潔重構時 | • 調查無 `.godot` 快取首次匯入時 `GodotSteam` `get_godotsteam_version` 編輯器更新器報錯根因（確認是否僅編輯器模式觸發、匯出執行檔無礙），及確認退出時節點釋放乾淨 |
+
+---
+
+## 五、定期盤點與文件整理紀律（反混亂 SOP）
+
+為了讓專案規劃、系統框架與地圖施工表**永遠保持整齊、不互相打架**：
+
+1. **定期整理觸發點**（至少符合其一就必做）：
+   - 每個大型里程碑／工單整合合併進 `main` 後（例如 `TASK-001` 合併、`TASK-002` 完工、階段 1 雙開連線達成）；
+   - 製作人拍板任何新架構方向或跨平台／商業化規則時；
+   - 任一專職組回報「文件描述與實作不一致」時。
+2. **文件體檢四步驟（由總調度執行）**：
+   1. **檢核決議庫**：將新拍板寫入本檔 `ADR` 或暫存表 `PARK`，已完成落地的 `PARK` 項目標記為「已轉入實作／已結案」。
+   2. **對齊總藍圖**：檢查 [DEVELOPMENT_BLUEPRINT.md](file:///f:/WBGAME2/docs/DEVELOPMENT_BLUEPRINT.md) 是否有與最新決議衝突的舊字句（例如舊的「6 部位都變外觀」或過時平台描述），立即修正。
+   3. **更新地圖施工表**：檢查 [WORLD_MAP_CONSTRUCTION_PLAN.md](file:///f:/WBGAME2/docs/WORLD_MAP_CONSTRUCTION_PLAN.md) 各 `ZONE` 的資產接用、傳送門、怪物與驗收狀態。
+   4. **收斂交接看板**：將已合併進 `main` 的完成工單移入看板歷史摘要，保持「進行中工單」清單乾淨一眼看懂。

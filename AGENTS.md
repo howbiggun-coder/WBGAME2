@@ -36,6 +36,8 @@
 
 | 任務類型 | 必讀本地知識庫 |
 |---|---|
+| **查詢已拍板決議、關鍵字喚醒、暫存需求（三端同服/位面/換裝等）** | `docs/PROJECT_MASTER_INDEX.md` |
+| **地圖規劃、分區進度、場景施工與傳送門動線** | `docs/WORLD_MAP_CONSTRUCTION_PLAN.md` |
 | 多人連線、同步、延遲補償、Go 伺服器、壓測 | `docs/knowledge_base/01_NETCODE_AND_MMO_SYNC.md` |
 | 資料庫、裝備實例、防複製、抽卡保底、掛機券 | `docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md` |
 | 戰鬥手感、連招、頓幀、判定盒、Boss AI、2.5D 渲染 | `docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md` |
@@ -53,3 +55,4 @@
    - `Godot_v4.7.2-stable_win64_console.exe --headless --path "f:\WBGAME2" --import --quit`（0 錯誤）
    - `-- --verify-input`（輸出 `VERIFY_INPUT_OK`，退出碼 0）
    - `-- --verify-shots`（截圖目檢 4 張圖合格）
+3. **文件防失憶與定期盤點紀律**：凡跨階段決策或暫存需求必記入 `docs/PROJECT_MASTER_INDEX.md` 關鍵字喚醒表；每完成一個大型工單或里程碑後，必對齊檢視總索引、總藍圖與 `docs/WORLD_MAP_CONSTRUCTION_PLAN.md`，避免文件過時或前後打架。

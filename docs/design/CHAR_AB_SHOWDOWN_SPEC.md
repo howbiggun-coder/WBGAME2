@@ -44,8 +44,9 @@
   - 至少包含每個方向：`idle`（1 格）、`walk`（4 格清晰邁步擺臂循環，靴底穩踩基線不漂移）、`attack`（3 格三拍物理剪影：蓄力抬手 → 斜斬發力＋揮砍殘影 → 收勢）。
   - `rig_anchors.json` 記錄每一方向每一格的右手手心錨點座標 `(hand_x, hand_y)` 與武器角度 `weapon_deg`（或採雙層「空手軀幹＋動態擺動手臂零件」混合提升動作流暢度，確保不浮空、握柄正確）。
 - **獨立武器掛點圖（512×512 RGBA 乾淨去背）**：
-  - `weapon_sword_2d.png`（銀藍金護手符文長劍）
-  - `weapon_katana_2d.png`（微彎亮銀刀身＋金菱格鍔＋深緋紅纏柄日本武士刀）
+  - 請直接由總調度提供之商業原圖 [weapons_sword_katana_ref.jpg](file:///f:/WBGAME2/docs/references/banana_pack/weapons_sword_katana_ref.jpg) 精細裁切並做乾淨 RGBA 透明去背（無任何白邊殘渣）產出：
+    - `weapon_sword_2d.png`（左把：銀藍金護手符文長劍）
+    - `weapon_katana_2d.png`（右把：微彎亮銀刀身＋金鍔＋緋紅纏柄日本武士刀）
 
 ---
 
@@ -53,9 +54,9 @@
 
 > **嚴禁用 Godot 程式碼拼方塊／圓球充數！** 本機已安裝 **`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`**，系統工程組必須以 Blender 4.5 Python 自動化腳本建立真正的細分平滑網格、UV 展開、手繪貼圖與完整骨骼權重匯出 `.glb`：
 
-1. **手繪 3D UV 貼圖（Codex 美術圖片組產製於 `assets/textures/showdown/char_3d/`）**：
-   - `heroine_face.png`（512×512 RGBA/RGB）：暖白日系二次元少女臉蛋＋高精細蜂蜜琥珀大眼＋紅暈與柔和嘴型（對齊 `knight_5dir.jpg` 神韻）。
-   - `heroine_outfit.png`（1024×1024）：銀藍鎧甲紋飾、胸甲鑲邊、腰帶扣、百褶藍裙與白蕾絲裙擺、棕銀戰靴細節、蜂蜜金長髮漸層絲紋。
+1. **手繪 3D UV 貼圖（`assets/textures/showdown/char_3d/`）**：
+   - `heroine_face.png`（512×512 RGBA/RGB）：請直接對齊並精製轉存自總調度審核通過之商業級平光對稱臉部原圖 [heroine_face_uv_ref.jpg](file:///f:/WBGAME2/docs/references/banana_pack/heroine_face_uv_ref.jpg)，確保對齊 Blender 頭部正面 UV（無頭髮遮擋、無鼻影）。
+   - `heroine_outfit.png`（1024×1024）：銀藍鎧甲紋飾、胸甲鑲邊、腰帶扣、百褶藍裙與白蕾絲裙擺、棕銀戰靴細節、蜂蜜金長髮漸層絲紋（對齊 `knight_5dir.jpg` 與 `HEROINE_STYLE_ANCHOR.jpg` 商業精緻質感）。
 2. **Blender 4.5 雕塑蒙皮 3D 模型與動畫（`assets/models/showdown/`）**：
    - `heroine_3d.glb`：約 **3.3 頭身** 修長可愛 Q 版二次元女騎士（平滑細分頭部＋立體多片式飄逸長髮與瀏海＋收腰胸甲＋立體多褶百褶裙＋修長雙腿與戰靴），內含 `Armature` 骨骼（`Root/Pelvis/Spine/Chest/Neck/Head/Hair/UpperArm.L/R/Forearm.L/R/Hand.L/R/WeaponHand.R/Thigh.L/R/Shin.L/R/Foot.L/R`）與 3 段流暢循環／觸發動畫：`Idle`、`Walk`（自然步態擺臂與微裙擺）、`Attack`（三拍蓄力斜斬與收刀，1:1 比例不誇張拉扯）。
    - `weapon_sword_3d.glb`（精雕 3D 銀紋騎士長劍）與 `weapon_katana_3d.glb`（精雕 3D 弧形刀刃武士刀＋金鍔＋緋紅束柄），在 `char_ab_showdown.gd` 掛載於 `BoneAttachment3D`（`WeaponHand.R`），按 `[K]` 即時換武士刀！
@@ -106,3 +107,24 @@
     4. `ab_04_turnaround_strip.png`（關鍵 5 朝向拼圖：上排 2D vs 下排 3D 同步展示 `0° / 45° / 90° / 135° / 180°` 每一面！）
     5. `ab_05_sun_shadow_sweep.png`（切換太陽後公會屋隱形 3D 長陰影掃過地面與雙角色）
     6. `ab_06_behind_guild_fade.png`（角色走到公會屋後方，建築自動半透明淡出且碰撞擋牆實測）
+
+---
+
+## 七、商業成品級品質紅線、5 段式 MP4 錄影腳本與總調度退件門檻
+
+### 1. 商業成品級紅線（未過直接退回重做！）
+- **全權審查標準**：2D（方案 A）與 3D（方案 B）一律視為「**準備正式賣給玩家的商業級成品角色**」。交付前各組必須在 `1280×720` 下逐格特寫自檢；凡出現 **2D 五官閃跳／武器浮空脫手／背景殘白邊、3D 塑膠積木臉／多邊形稜角穿模、或公會屋立牌去背毛邊**，總調度將**直接退件重做**！
+- **製作人公會屋實裝鐵律**：必須把 `docs/references/banana_pack/guild_hall.jpg` 潔淨去背成 `guild_hall.png` 放進 3D 場景舞台，並配合隱形 3D 陰影輪廓盒與自動地基碰撞體＋屋後淡出。
+
+### 2. 全程 30fps `1280×720` H.264 MP4 錄影契約（`-- --record-showdown-ab` ＋ `ffmpeg`）
+系統工程組需在 `char_ab_showdown.gd` 內建自動化演出模式（例如支援 `-- --record-showdown-ab` 搭配 Godot `--write-movie <avi> --fixed-fps 30` 錄製並透過本機 `ffmpeg` 轉出 `showdown_ab_commercial_demo.mp4`），全程約 **30～36 秒**，依序精準演出 5 個鏡頭段落（右上角乾淨小標顯示目前段落與武器）：
+1. **段落 1（0–6 秒）｜「選 1」公會屋全景 ＋ 虛擬太陽長陰影轉動**：展示製作人 `guild_hall.png` 融入 3D 草坡、3D 樹幹貼 Banana 葉叢大樹，並即時旋轉虛擬太陽讓公會屋隱形 3D 長陰影掃過地面與雙角。
+2. **段落 2（6–14 秒）｜2D（左）vs 3D（右）特寫 360° 轉圈檢視每一面**：攝影機拉近，兩角色並排同步轉完 360°（每 45° 略停 0.4 秒並顯示角度 `0°~315°`），讓每一面細節一覽無遺。
+3. **段落 3（14–21 秒）｜走路 ＋ 銀劍與武士刀三拍攻擊對決**：兩角色同步演出流暢「走路」→「銀劍三拍揮砍」→ 一鍵切換成「**武士刀**」再打一輪三拍揮砍與俐落刀光。
+4. **段落 4（21–28 秒）｜走上 3D 斜坡／石階打怪**：2D 與 3D 角色依序沿 3D 石階走上起伏草坡高台，揮劍／武士刀攻擊下方草地測試史萊姆（顯示扣血＋受擊反應）。
+5. **段落 5（28–36 秒）｜人物繞著製作人的「公會屋」走一整圈**：從公會屋正面出發 → 沿地基碰撞邊界平順繞右側 → **走進公會屋後方觸發建築自動半透明淡出（角色清晰可見）** → 繞左側回到正面踏入建築長陰影！
+- **轉壓指令**：
+  ```powershell
+  ffmpeg -y -i <movie.avi> -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart <output/showdown_ab_commercial_demo.mp4>
+  ```
+- 交件前必須以 `ffprobe` 確認解像度 `1280×720`、時長約 30–36 秒、可正常播放，且實際抽取／讀取關鍵幀確認無破圖黑屏。

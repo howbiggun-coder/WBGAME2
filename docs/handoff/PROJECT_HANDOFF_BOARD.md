@@ -21,7 +21,7 @@
 
 | 工單編號 | 負責專職組 | 任務摘要 | 分支名稱 | 目前狀態 | 交接對象 / 備註 |
 |---|---|---|---|---|---|
-| **`SHOWDOWN-AB` (Shader)** | **Gemini 動作與技能特效組** | 依 `CHAR_AB_SHOWDOWN_SPEC.md` 實作 `assets/shaders/showdown/` 3 支核心 Shader（`anime_3d_char`、`outline_ro_fine`、`building_25d_lit`） | `feat/showdown-ab-shaders` | `已完工待質檢合入` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`；3 支商業級 Shader 通過 `--import --quit` 及 Vulkan 實機臉部／陰影／淡出目檢 |
+| **`SHOWDOWN-AB` (Shader)** | **Gemini 動作與技能特效組** | 依 `CHAR_AB_SHOWDOWN_SPEC.md` 完成 SSR 和風武士刀劍姬全 5 支商業級 Shader（`anime_3d_char` 4 模式、`char_2d_commercial`、`outline_ro_fine`、`building_25d_lit`、`katana_skill_vfx`） | `feat/showdown-ab-shaders` | `已升級完工並推送，待質檢合入` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`；5 支 Shader 通過 `--import --quit` 及 SSR 劍姬 Vulkan Lookdev 實圖驗證 |
 | **`SHOWDOWN-AB` (美術2D)** | **Codex 美術圖片組** | 轉製 Banana 7 圖＋產出 2D 空手 5 方向走路/攻擊精靈與雙武器（`char_2d/`）＋3D 臉部與服裝手繪 UV 貼圖 | `feat/showdown-ab-art`（Worktree） | `已派發開工` | Thread `01a242c9-46f3-7000-986f-bdfb15a9e273` |
 | **`SHOWDOWN-AB` (Blender 3D+舞台)** | **Codex 系統工程組** | Blender 4.5 建模蒙皮 `heroine_3d.glb`＋3D 雙武器＋「選 1」公會屋隱形長陰影＋3D 樹幹葉叢舞台＋6 張實機對比圖 | `feat/showdown-ab-sys`（Worktree） | `已派發開工` | Thread `01a242c9-6719-7660-b719-e4048a127aeb` |
 | **`DEMO-STYLE-B` ＋ `AUDIO-001`** | **Codex 三專職組 ＋ 動作組** | 版本 B 鐘樓樣板間（`1cbe919`）與 11 段寫實音效試聽包（`2c003f1`）均已交付驗收，音效待製作人挑選編號 | `feat/demo-style-b-codex` 等 | `已完成待選音，暫緩合併` | — |
@@ -39,12 +39,13 @@
 
 ### 2. 動作設計與技能特效組（Gemini）
 - **目前進度**：
-  - `SHOWDOWN-AB` (Shader) 已於 `feat/showdown-ab-shaders` 完工並通過 `--import --quit`（`EXIT=0`）與 Vulkan Forward+ 實機 Shader 編譯／實圖驗證：
-    - `assets/shaders/showdown/anime_3d_char.gdshader`：二次元潔淨賽璐珞著色（`1/PI` 曝光校準保留暖杏膚色與腮紅、不泛白）；`is_face = true` 平滑臉部法線徹底消除醜陋鼻影，且完整接收外部建築長陰影 `ATTENUATION`（進影變暗、出影受光）；鎧甲／髮絲／武器帶細緻高光與 `rim_strength` 柔和邊緣光。
-    - `assets/shaders/showdown/outline_ro_fine.gdshader`：暖褐 `#4A352E` 細緻外框（`outline_width = 0.008`），使用 `MODELVIEW_NORMAL_MATRIX`、Z 向微抑制防止五官與薄刃穿模，並具透視／正交視距自適應縮放。
-    - `assets/shaders/showdown/building_25d_lit.gdshader`：讓 `guild_hall.png` 插畫立牌自然融入 3D 光影＋保留暖黃窗格微自發光，支援人物繞至屋後時 `fade_alpha` 的 1px 細密 Bayer 抖動半透明淡出。
+  - `SHOWDOWN-AB` (Shader) 已配合 `8c00147` 全面升級為「SSR 和風武士刀劍姬」5 支商業成品級 Shader（均禁用 `depth_write_disabled`，改用 `depth_draw_never` / `depth_draw_opaque`），已於 `feat/showdown-ab-shaders` 通過 `--import --quit`（`EXIT=0`）與 SSR 劍姬 Vulkan Forward+ 實機 Lookdev 驗證並推送至遠端：
+    - `assets/shaders/showdown/anime_3d_char.gdshader`：完整向下相容舊版 5 個 Uniform，新增 `detail_normal_tex`、`fabric_weave_strength`、`weathering_strength`、`metallic_gold_boost`、`hair_angel_ring`、`ao_crevice_strength`、`detail_uv_scale`、`material_mode`（`0`=和風絹布織紋＋皮革做舊磨損＋金紋刺繡、1=臉部暖粉次表面散射＋無鼻影、2=銀紫長髮雙層絲質各向異性天使光環、3=拉絲精鋼武士刀刃＋彫金圓鍔）；維持 `1/PI` 方向光校準不因 Bloom 過曝，忠實接收 `ATTENUATION` 建築陰影。
+    - `assets/shaders/showdown/char_2d_commercial.gdshader`：HD-2D 立體浮雕法線推導（含手繪墨線保護 `ink_guard`）、布料織紋與靴裙微做舊、太陽側輪廓金邊逆光、金繡／武士刀金屬高光（冷銀與暖象牙白分離不誤判），並真實接收公會屋 `ATTENUATION` 陰影。
+    - `assets/shaders/showdown/katana_skill_vfx.gdshader`：「櫻吹雪・居合弧月斬」商業技能刀光（`blend_add, depth_draw_never`），亮白核心刀鋒＋櫻緋流動能量弧月＋星屑閃點＋`progress` 推進侵蝕消散。
+    - `assets/shaders/showdown/outline_ro_fine.gdshader` 與 `building_25d_lit.gdshader`：暖褐 `#4A352E` 細外框與公會屋插畫立牌＋Bayer 抖動淡出持續相容驗證。
   - 先前完成分支：`TASK-001C`（`feat/action-ro-4slots`, `5fe6b8d`）與 `DEMO-STYLE-B`（`feat/demo-style-b-shaders`, `6497608`）依指示暫緩合併。
-- **交接事項**：`feat/showdown-ab-shaders` 待質檢整合；提醒系統組若需共用 `swaying_foliage.gdshader` / `heroine_25d_lit.gdshader` / `storybook_terrain.gdshader`，需從 `feat/demo-style-b-shaders`（`6497608`）一併整合（目前 `main` 尚無 `assets/shaders/demo_b/`）。
+- **交接事項**：`feat/showdown-ab-shaders` 已推送遠端待質檢整合；提醒系統組若需共用 `demo_b` 的 `swaying_foliage.gdshader` / `heroine_25d_lit.gdshader` / `storybook_terrain.gdshader`，需從 `feat/demo-style-b-shaders`（`6497608`）一併整合。
 
 ### 3. 劇情與整體玩法設計組（Gemini）
 - **目前進度**：待命中。

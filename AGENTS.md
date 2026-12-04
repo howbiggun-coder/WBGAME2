@@ -24,6 +24,7 @@
 - **Codex 音效音樂組（只能處理音訊）**：`assets/audio/bgm/`、`assets/audio/sfx/`、`scripts/autoload/sfx_manager.gd`。
 - **Codex 系統工程組（除上列外之程式、UI、DB、Go、Steam）**：`scripts/autoload/game_state.gd`、`data_loader.gd`、`scripts/ui/`、`scripts/world/`、`scripts/entities/player.gd`、`enemy_base.gd`、`database/schema/`、`server/`、`scenes/`（嚴禁碰動作特效、劇情設定與圖像/音訊檔）。
 
+- **總進度與統一交接看板**：`docs/handoff/PROJECT_HANDOFF_BOARD.md`（所有 Gemini 專職組與 `WBGAME2 Codex 總指揮` 動工前必先讀此檔掌握全盤進度；完工後必更新此看板並回報總調度 Conversation ID：`1fef88d6-79a2-4afc-a3f2-e618c4334cac`）。
 - **單一可視化協作路線**：所有 Codex 派工一律透過 **Codex Windows App（`WBGAME2 Codex 總指揮`）** 進行，讓製作人全程看得見進度；**嚴禁使用背景 CLI 偷跑**。
 - **RO 4 掛點外觀規則（死規則）**：一般身體防具（衣服／褲子／鞋子）只加數值、**不改變職業固定服裝外觀**；只有 **①武器、②頭上、③臉上、④背上（披肩/翅膀）** 四部位即時變外觀。且裝備與場景必須帶精緻手繪線條修飾，**嚴禁做成麥塊純色方塊**。
 

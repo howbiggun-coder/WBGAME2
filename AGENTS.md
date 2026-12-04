@@ -1,43 +1,50 @@
-# WBGAME2 專案開發強制規範（AGENTS.md）
+# WBGAME2 專案強制開發憲法（AGENTS.md）
 
-本專案為 **Godot 4.7.2 + Go（規劃中）** 的 **2.5D 等角像素 MMOARPG**（目標上架 Steam，F2P＋外觀抽卡＋自動掛機券＋打怪刷 6 格裝備）。
-
----
-
-## 一、核心合作紀律（每次對話必守）
-1. **語言**：所有回覆、文件與程式碼註解一律使用 **繁體中文**。
-2. **節奏**：一次只推 **一個明確步驟**，講重點、不長篇大論。
-3. **分支保護**：所有新功能一律開獨立分支 `feat/<name>` 開發，**未經使用者明確說「OK／加入遊戲」前，嚴禁合併進 `main`**。
-4. **內容與美術準則**：
-   - 偏向二次元女性角色與 18+ 成年客群，保留成熟劇情與生死張力，**不做斷肢濺血等血腥暴力畫面**。
-   - 動作與美術調校前，先對齊明確可驗證標準；採「**先純動作剪影、後判定與特效**」；普攻專注俐落三拍物理剪影（不放大武器、不加軟鞭延遲），大招可自由縮放變形。
+本專案為 **Godot 4.7.2 + Go（規劃中）** 的 **RO 式高精細微像素手繪 2.5D 等角 MMOARPG**（目標上架 Steam，F2P＋原神式限定角色外觀＋有捨有得自動掛機券＋打怪刷 6 格裝備）。
 
 ---
 
-## 二、禁止憑感覺開發：任務對應必讀知識庫
+## 一、核心紀律與畫風錨點（所有人與 AI 必守）
+1. **語言與節奏**：所有回覆、文件與註解一律使用 **繁體中文**；每次只推一個步驟、講重點。
+2. **唯一視覺標準（RO 式微像素手繪 2.5D）**：
+   - 官方基準圖：[RO_STYLE_ANCHOR.jpg](docs/references/RO_STYLE_ANCHOR.jpg)。
+   - 嚴禁粗大積木/8-bit 馬賽克像素風！標準為「**正常視距柔和順眼無鋸齒，放大近看仍保有一點細微手工像素筆觸**」。
+3. **分支保護**：所有新功能一律開獨立分支（`feat/<name>` 或 `feat/codex-<組>-<任務>`），**未經製作人明確說「OK／加入遊戲」前，嚴禁合併進 `main`**。
+4. **內容與動作準則**：二次元女性角色為主、18+ 成年客群審美，保留成熟劇情張力但**不做斷肢濺血畫面**；動作採「先純動作剪影、後判定與特效」，普攻不放大武器、不加軟鞭延遲。
 
-動手寫任何實質程式碼或調整系統前，**必須先使用 `read_file` 讀取對應手冊**：
+---
+
+## 二、嚴格多 Agent 分工紅線（禁止越權！）
+
+本專案由 **Gemini 總指揮** 與 **`WBGAME2 Codex 總指揮`** 透過 `docs/handoff/TO_CODEX.md` / `FROM_CODEX.md` 雙向協調。**每個角色只准寫入自己的目錄白名單**（詳見 `docs/TEAM_DIVISION_AND_CODEX_RULES.md`）：
+
+- **Gemini 劇情與玩法組**：`docs/design/`、`database/gamedata/*.json`（純數值與文案）。
+- **Gemini 動作與技能特效組**：`scripts/entities/player_visual.gd`、`enemy_visuals.gd`、`vfx_manager.gd`、`assets/shaders/`。
+- **Codex 美術圖片組（只能處理圖片：場景地圖/角色/怪物/頭飾/UI）**：`assets/textures/`、`assets/ui/`、`assets/icons/`、`assets/sprites/`、`assets/models/`（嚴禁寫任何程式碼或音訊）。
+- **Codex 音效音樂組（只能處理音訊）**：`assets/audio/bgm/`、`assets/audio/sfx/`、`scripts/autoload/sfx_manager.gd`。
+- **Codex 系統工程組（除上列外之程式、UI、DB、Go、Steam）**：`scripts/autoload/game_state.gd`、`data_loader.gd`、`scripts/ui/`、`scripts/world/`、`scripts/entities/player.gd`、`enemy_base.gd`、`database/schema/`、`server/`、`scenes/`（嚴禁碰動作特效、劇情設定與圖像/音訊檔）。
+
+---
+
+## 三、禁止憑感覺開發：任務對應必讀知識庫
+
+動手寫任何程式碼、生圖或調參數前，**必須先讀取對應手冊**：
 
 | 任務類型 | 必讀本地知識庫 |
 |---|---|
-| **多人連線、同步、延遲補償、Go 伺服器、壓測** | `docs/knowledge_base/01_NETCODE_AND_MMO_SYNC.md` |
-| **資料庫、裝備/背包、交易防複製、抽卡保底、掛機券** | `docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md` |
-| **戰鬥手感、連招、頓幀、判定盒、Boss AI、2.5D 畫面** | `docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md` |
-| **Steamworks、F2P 商城、防通膨經濟、商店頁與發售** | `docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md` |
-| **Godot 4 外掛選型與開源專案參考（rAthena/Nakama）** | `docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md` |
-
-> 若專案總覽或階段順序有疑問，另讀 `docs/DEVELOPMENT_BLUEPRINT.md`。
-
----
-
-## 三、資料與安全鐵律
-1. 裝備、怪物、技能、抽卡池、任務數值一律放 `database/gamedata/*.json`（由 `DataLoader` 載入），**禁止寫死在腳本**。
-2. 不可堆疊裝備每件必須有唯一 `instance_uid`；凡涉及金幣、裝備、抽卡、掛機券，必須以伺服器權威＋稽核日誌設計（本機階段由 `GameState` 對齊 SQL Schema 維護）。
-3. 嚴禁將任何 Token、密碼、`.env` 寫入程式碼或提交至 Git。
+| 多人連線、同步、延遲補償、Go 伺服器、壓測 | `docs/knowledge_base/01_NETCODE_AND_MMO_SYNC.md` |
+| 資料庫、裝備實例、防複製、抽卡保底、掛機券 | `docs/knowledge_base/02_DATABASE_AND_ANTI_CHEAT.md` |
+| 戰鬥手感、連招、頓幀、判定盒、Boss AI、2.5D 渲染 | `docs/knowledge_base/03_COMBAT_FEEL_AND_25D_DESIGN.md` |
+| Steamworks、F2P 商城、防通膨經濟、商店頁與發售 | `docs/knowledge_base/04_STEAM_F2P_ECONOMY_AND_LAUNCH.md` |
+| Godot 4 外掛選型與開源專案參考（rAthena / Nakama） | `docs/knowledge_base/05_GODOT4_PLUGINS_AND_OSS_REFERENCES.md` |
+| **Godot 4 技能特效管線（無 Niagara，用原生 Shader / Effekseer）** | `docs/knowledge_base/06_VFX_AND_STYLIZED_SKILLS.md` |
+| **圖像生成不走樣死規則（場景/角色/怪物/圖示）** | `docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md` |
 
 ---
 
-## 四、每次修改必過「三關卡驗收」
-1. **匯入與語法**：`Godot_v4.7.2-stable_win64_console.exe --headless --path "f:\WBGAME2" --import --quit`（0 錯誤）
-2. **自動化輸入測試**：`-- --verify-input`（輸出 `VERIFY_INPUT_OK`，退出碼 0）
-3. **視覺截圖目檢（改動畫面/UI/動作時必跑）**：`-- --verify-shots` 並使用 `read_file` 逐張檢視 4 張截圖合格後方可回報完成。
+## 四、資料安全與「三關卡驗收」鐵律
+1. 數值全進 `database/gamedata/*.json`（由 `DataLoader` 載入）；不可堆疊裝備必帶唯一 `instance_uid`；嚴禁將 Token、密碼或 `.env` 提交至 Git。
+2. 凡改動專案程式碼或資源，交件前必跑：
+   - `Godot_v4.7.2-stable_win64_console.exe --headless --path "f:\WBGAME2" --import --quit`（0 錯誤）
+   - `-- --verify-input`（輸出 `VERIFY_INPUT_OK`，退出碼 0）
+   - `-- --verify-shots`（截圖目檢 4 張圖合格）

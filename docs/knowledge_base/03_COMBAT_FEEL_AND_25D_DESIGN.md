@@ -43,6 +43,8 @@ Hitstop 透過短暫凍結攻擊者與受擊者的動作（**嚴禁凍結 UI 計
 
 ---
 
-## 三、畫面與渲染基準（對齊參考圖風格）
-- **固定等角正交攝影機**（`projection = ORTHOGONAL`, `rotation = (-36°, 45°, 0°)`），透過 640×360 `SubViewport` + `NEAREST` 2x 放大達成銳利像素 2.5D 質感，同時保持外層繁體中文 HUD 高清不糊。
-- **前景遮擋必做**：建築、大樹與高石柱擋住主角與攝影機視線時，自動觸發 **Bayer 4×4 網點透視淡出**（避免普通半透明排序閃爍）。
+## 三、畫面與渲染基準（對齊 RO 高精細微像素手繪質感）
+- **官方視覺基準**：見 [RO_STYLE_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/RO_STYLE_ANCHOR.jpg) 與 [07_ART_AND_IMAGE_GEN_SPEC.md](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md)。
+- **正常距離柔和順眼、近看仍帶微像素手工質感**：
+  - 固定等角正交攝影機（`projection = ORTHOGONAL`, `rotation = (-36°, 45°, 0°)`），**採原生高清解析度渲染**（不使用粗顆粒低解析馬賽克降採樣），搭配平滑手繪彩繪貼圖（`LINEAR_MIPMAP`）、細緻柔深褐外框（`#2A1F2D`）與輕盈柔光陰影。
+- **前景遮擋必做**：建築、大樹與高石柱擋住主角與攝影機視線時，自動觸發柔和半透明淡出（或細密網點淡出），絕不遮擋走位視線。

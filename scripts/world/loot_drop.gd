@@ -8,7 +8,7 @@ var _collected: bool = false
 
 func _ready() -> void:
 	add_to_group("loot")
-	var item: Dictionary = GameState.ITEM_DB.get(item_id, {})
+	var item := GameState.get_item(item_id)
 	var rarity: int = int(item.get("rarity", 1))
 	var col: Color = GameState.RARITY_COLORS[clampi(rarity, 0, 3)]
 
@@ -42,11 +42,11 @@ func _process(dt: float) -> void:
 		_gem.rotation.y += dt * 2.2
 
 func get_label_text() -> String:
-	var item: Dictionary = GameState.ITEM_DB.get(item_id, {})
+	var item := GameState.get_item(item_id)
 	return item.get("name", "戰利品")
 
 func get_rarity_color() -> Color:
-	var item: Dictionary = GameState.ITEM_DB.get(item_id, {})
+	var item := GameState.get_item(item_id)
 	return GameState.RARITY_COLORS[clampi(int(item.get("rarity", 1)), 0, 3)]
 
 func collect() -> void:

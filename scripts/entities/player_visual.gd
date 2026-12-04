@@ -256,8 +256,8 @@ func rebuild_equipment() -> void:
 
 func _get_eq_data(slot: String) -> Dictionary:
 	var id: String = GameState.equipped.get(slot, "")
-	if id != "" and GameState.ITEM_DB.has(id):
-		return GameState.ITEM_DB[id]
+	if id != "" and GameState.has_item(id):
+		return GameState.get_item(id)
 	return {}
 
 func _rebuild_body() -> void:

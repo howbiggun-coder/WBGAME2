@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "quests": {
+    "ruins_sweep": {
+      "name": "遺跡掃蕩",
+      "giver_npc": "mina",
+      "targets": {
+        "slime": 5,
+        "wolf": 3,
+        "boss": 1
+      },
+      "rewards": {
+        "gold": 500,
+        "exp": 180,
+        "potions_hp": 3,
+        "potions_mp": 3,
+        "item_id": "body_paladin"
+      }
+    }
+  }
+}

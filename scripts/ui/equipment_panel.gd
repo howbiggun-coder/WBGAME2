@@ -144,8 +144,8 @@ func _refresh() -> void:
 		var btn := Button.new()
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.custom_minimum_size = Vector2(0, 38)
-		if item_id != "" and GameState.ITEM_DB.has(item_id):
-			var d: Dictionary = GameState.ITEM_DB[item_id]
+		if item_id != "" and GameState.has_item(item_id):
+			var d := GameState.get_item(item_id)
 			var r_col: Color = GameState.RARITY_COLORS[int(d["rarity"])]
 			btn.text = "【%s】%s  (%s)" % [slot_title, d["name"], _format_bonus(d)]
 			btn.add_theme_color_override("font_color", r_col)
@@ -161,9 +161,9 @@ func _refresh() -> void:
 	]
 
 	for item_id in GameState.inventory:
-		if not GameState.ITEM_DB.has(item_id):
+		if not GameState.has_item(item_id):
 			continue
-		var d: Dictionary = GameState.ITEM_DB[item_id]
+		var d := GameState.get_item(item_id)
 		var slot: String = d["slot"]
 		var is_eq: bool = (GameState.equipped.get(slot, "") == item_id)
 		var r_col: Color = GameState.RARITY_COLORS[int(d["rarity"])]

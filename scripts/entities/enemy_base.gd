@@ -49,37 +49,19 @@ func _ready() -> void:
 	_build_visual_and_col()
 
 func _configure_stats() -> void:
-	match kind:
-		"slime":
-			display_name = "藍史萊姆"
-			level = 5
-			max_hp = 115
-			atk = 13
-			move_spd = 2.4
-			aggro_range = 8.5
-			atk_range = 1.85
-			exp_reward = 32
-			gold_reward = 22
-		"wolf":
-			display_name = "遺跡荒狼"
-			level = 10
-			max_hp = 230
-			atk = 22
-			move_spd = 4.2
-			aggro_range = 10.5
-			atk_range = 2.4
-			exp_reward = 62
-			gold_reward = 45
-		"boss":
-			display_name = "蒼嵐魔狼王"
-			level = 20
-			max_hp = 1250
-			atk = 36
-			move_spd = 4.6
-			aggro_range = 13.5
-			atk_range = 3.4
-			exp_reward = 260
-			gold_reward = 220
+	var cfg := DataLoader.get_monster(kind)
+	if cfg.is_empty():
+		hp = max_hp
+		return
+	display_name = str(cfg.get("name", display_name))
+	level = int(cfg.get("level", level))
+	max_hp = int(cfg.get("max_hp", max_hp))
+	atk = int(cfg.get("atk", atk))
+	move_spd = float(cfg.get("move_spd", move_spd))
+	aggro_range = float(cfg.get("aggro_range", aggro_range))
+	atk_range = float(cfg.get("atk_range", atk_range))
+	exp_reward = int(cfg.get("exp_reward", exp_reward))
+	gold_reward = int(cfg.get("gold_reward", gold_reward))
 	hp = max_hp
 
 func _build_visual_and_col() -> void:
@@ -350,25 +332,20 @@ func _die() -> void:
 func _drop_loot() -> void:
 	if loot_parent == null:
 		return
-	var pool: Array[String] = []
-	var drop_chance := 0.72
-	match kind:
-		"slime":
-			pool = ["head_slime_crown", "face_goggles", "pants_mithril"]
-			drop_chance = 0.70
-		"wolf":
-			pool = ["head_wolf_helm", "face_eyepatch", "body_shadow", "pants_crimson", "boots_wind", "cape_crimson"]
-			drop_chance = 0.88
-		"boss":
-			pool = ["cape_wolf_king", "boots_wolf", "body_paladin"]
-			drop_chance = 1.0
+	var cfg := DataLoader.get_monster(kind)
+	var pool: Array = cfg.get("drop_pool", [])
+	if pool.is_empty():
+		return
+	var drop_chance := float(cfg.get("drop_chance", 0.72))
+	var guaranteed := int(cfg.get("guaranteed_drops", 0))
 
-	if kind == "boss":
-		# Boss always drops 2 guaranteed epic/legendary pieces!
-		_spawn_drop(pool[0], global_position + Vector3(-0.7, 0, 0.3))
-		_spawn_drop(pool[1 + (randi() % 2)], global_position + Vector3(0.7, 0, -0.3))
+	if guaranteed > 0:
+		_spawn_drop(str(pool[0]), global_position + Vector3(-0.7, 0, 0.3))
+		if guaranteed >= 2 and pool.size() > 1:
+			var idx := 1 + (randi() % (pool.size() - 1))
+			_spawn_drop(str(pool[idx]), global_position + Vector3(0.7, 0, -0.3))
 	elif randf() <= drop_chance:
-		var chosen := pool[randi() % pool.size()]
+		var chosen := str(pool[randi() % pool.size()])
 		_spawn_drop(chosen, global_position)
 
 func _spawn_drop(item_id: String, pos: Vector3) -> void:

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "pools": {
+    "cosmetic_preview": {
+      "name": "限定外觀體驗池（試玩免費）",
+      "pity_soft": 8,
+      "pity_hard": 10,
+      "items": [
+        "head_valkyrie",
+        "head_ribbon",
+        "face_glasses",
+        "body_star_dress",
+        "cape_wings",
+        "cape_crimson",
+        "boots_wind",
+        "pants_crimson"
+      ]
+    }
+  }
+}

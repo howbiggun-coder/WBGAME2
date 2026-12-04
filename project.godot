@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+DataLoader="*res://scripts/autoload/data_loader.gd"
 GameState="*res://scripts/autoload/game_state.gd"
 SfxManager="*res://scripts/autoload/sfx_manager.gd"
 

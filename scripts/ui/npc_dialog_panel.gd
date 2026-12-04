@@ -118,7 +118,7 @@ func _on_claim_quest() -> void:
 
 func _on_draw_cosmetic() -> void:
 	var item_id := GameState.draw_cosmetic_preview()
-	var item: Dictionary = GameState.ITEM_DB.get(item_id, {})
+	var item := GameState.get_item(item_id)
 	var r_name: String = GameState.RARITY_NAMES[int(item.get("rarity", 0))]
 	_body_lbl.text = "叮咚！恭喜抽中 [%s] 限定外觀：【%s】！\n已經自動幫你穿戴在角色身上了，關掉對話框轉動走位看看吧～" % [
 		r_name, item.get("name", "")

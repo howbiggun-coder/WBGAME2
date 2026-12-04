@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "canvas_size": [
+    512,
+    512
+  ],
+  "sprite_origin": [
+    256,
+    488
+  ],
+  "coordinate_origin": "top_left",
+  "angle_unit": "clockwise_deg_from_right",
+  "weapons": {
+    "weapon_katana_2d.png": {
+      "pivot_x": 256,
+      "pivot_y": 405,
+      "base_deg": -86.74,
+      "sprite_scale": 0.53
+    }
+  },
+  "frames": {
+    "d0_idle_0.png": {
+      "hand_x": 186,
+      "hand_y": 276,
+      "weapon_deg": 108,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_walk_0.png": {
+      "hand_x": 174,
+      "hand_y": 260,
+      "weapon_deg": 112,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_walk_1.png": {
+      "hand_x": 189,
+      "hand_y": 264,
+      "weapon_deg": 105,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_walk_2.png": {
+      "hand_x": 206,
+      "hand_y": 228,
+      "weapon_deg": 96,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_walk_3.png": {
+      "hand_x": 202,
+      "hand_y": 230,
+      "weapon_deg": 103,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_attack_0.png": {
+      "hand_x": 248,
+      "hand_y": 239,
+      "weapon_deg": 155,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d0_attack_1.png": {
+      "hand_x": 335,
+      "hand_y": 178,
+      "weapon_deg": 17,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_attack_2.png": {
+      "hand_x": 227,
+      "hand_y": 245,
+      "weapon_deg": 104,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_skill_0.png": {
+      "hand_x": 275,
+      "hand_y": 310,
+      "weapon_deg": 155,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d0_skill_1.png": {
+      "hand_x": 88,
+      "hand_y": 247,
+      "weapon_deg": -172,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_skill_2.png": {
+      "hand_x": 99,
+      "hand_y": 99,
+      "weapon_deg": -133,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d0_skill_3.png": {
+      "hand_x": 240,
+      "hand_y": 231,
+      "weapon_deg": 112,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_idle_0.png": {
+      "hand_x": 214,
+      "hand_y": 282,
+      "weapon_deg": 59,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_walk_0.png": {
+      "hand_x": 185,
+      "hand_y": 275,
+      "weapon_deg": 56,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_walk_1.png": {
+      "hand_x": 220,
+      "hand_y": 284,
+      "weapon_deg": 63,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_walk_2.png": {
+      "hand_x": 312,
+      "hand_y": 228,
+      "weapon_deg": 52,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_walk_3.png": {
+      "hand_x": 287,
+      "hand_y": 236,
+      "weapon_deg": 51,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_attack_0.png": {
+      "hand_x": 268,
+      "hand_y": 240,
+      "weapon_deg": 148,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d45_attack_1.png": {
+      "hand_x": 405,
+      "hand_y": 164,
+      "weapon_deg": 20,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_attack_2.png": {
+      "hand_x": 239,
+      "hand_y": 245,
+      "weapon_deg": 57,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_skill_0.png": {
+      "hand_x": 349,
+      "hand_y": 320,
+      "weapon_deg": 156,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d45_skill_1.png": {
+      "hand_x": 389,
+      "hand_y": 240,
+      "weapon_deg": 12,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_skill_2.png": {
+      "hand_x": 456,
+      "hand_y": 113,
+      "weapon_deg": -35,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d45_skill_3.png": {
+      "hand_x": 272,
+      "hand_y": 225,
+      "weapon_deg": 63,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_idle_0.png": {
+      "hand_x": 275,
+      "hand_y": 284,
+      "weapon_deg": 56,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_walk_0.png": {
+      "hand_x": 200,
+      "hand_y": 284,
+      "weapon_deg": 73,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_walk_1.png": {
+      "hand_x": 273,
+      "hand_y": 285,
+      "weapon_deg": 63,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_walk_2.png": {
+      "hand_x": 330,
+      "hand_y": 244,
+      "weapon_deg": 35,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_walk_3.png": {
+      "hand_x": 309,
+      "hand_y": 253,
+      "weapon_deg": 49,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_attack_0.png": {
+      "hand_x": 240,
+      "hand_y": 248,
+      "weapon_deg": 151,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d90_attack_1.png": {
+      "hand_x": 408,
+      "hand_y": 168,
+      "weapon_deg": 15,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_attack_2.png": {
+      "hand_x": 247,
+      "hand_y": 247,
+      "weapon_deg": 52,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_skill_0.png": {
+      "hand_x": 303,
+      "hand_y": 330,
+      "weapon_deg": 152,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d90_skill_1.png": {
+      "hand_x": 222,
+      "hand_y": 262,
+      "weapon_deg": 158,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d90_skill_2.png": {
+      "hand_x": 132,
+      "hand_y": 116,
+      "weapon_deg": -147,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d90_skill_3.png": {
+      "hand_x": 276,
+      "hand_y": 227,
+      "weapon_deg": 59,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_idle_0.png": {
+      "hand_x": 335,
+      "hand_y": 281,
+      "weapon_deg": 64,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_walk_0.png": {
+      "hand_x": 248,
+      "hand_y": 282,
+      "weapon_deg": 76,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_walk_1.png": {
+      "hand_x": 324,
+      "hand_y": 278,
+      "weapon_deg": 59,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_walk_2.png": {
+      "hand_x": 360,
+      "hand_y": 228,
+      "weapon_deg": 43,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_walk_3.png": {
+      "hand_x": 357,
+      "hand_y": 220,
+      "weapon_deg": 47,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_attack_0.png": {
+      "hand_x": 275,
+      "hand_y": 230,
+      "weapon_deg": 151,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d135_attack_1.png": {
+      "hand_x": 424,
+      "hand_y": 129,
+      "weapon_deg": 15,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_attack_2.png": {
+      "hand_x": 275,
+      "hand_y": 247,
+      "weapon_deg": 57,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_skill_0.png": {
+      "hand_x": 298,
+      "hand_y": 351,
+      "weapon_deg": 152,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d135_skill_1.png": {
+      "hand_x": 346,
+      "hand_y": 268,
+      "weapon_deg": 16,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_skill_2.png": {
+      "hand_x": 425,
+      "hand_y": 98,
+      "weapon_deg": -35,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d135_skill_3.png": {
+      "hand_x": 303,
+      "hand_y": 219,
+      "weapon_deg": 64,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_idle_0.png": {
+      "hand_x": 326,
+      "hand_y": 281,
+      "weapon_deg": 69,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d180_walk_0.png": {
+      "hand_x": 335,
+      "hand_y": 287,
+      "weapon_deg": 70,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d180_walk_1.png": {
+      "hand_x": 330,
+      "hand_y": 285,
+      "weapon_deg": 63,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d180_walk_2.png": {
+      "hand_x": 344,
+      "hand_y": 228,
+      "weapon_deg": 40,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_walk_3.png": {
+      "hand_x": 333,
+      "hand_y": 239,
+      "weapon_deg": 49,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_attack_0.png": {
+      "hand_x": 315,
+      "hand_y": 244,
+      "weapon_deg": 147,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d180_attack_1.png": {
+      "hand_x": 395,
+      "hand_y": 138,
+      "weapon_deg": 16,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_attack_2.png": {
+      "hand_x": 317,
+      "hand_y": 240,
+      "weapon_deg": 61,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_skill_0.png": {
+      "hand_x": 307,
+      "hand_y": 341,
+      "weapon_deg": 155,
+      "foot_y": 488,
+      "weapon_layer": "behind"
+    },
+    "d180_skill_1.png": {
+      "hand_x": 380,
+      "hand_y": 268,
+      "weapon_deg": 18,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_skill_2.png": {
+      "hand_x": 422,
+      "hand_y": 98,
+      "weapon_deg": -37,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    },
+    "d180_skill_3.png": {
+      "hand_x": 326,
+      "hand_y": 262,
+      "weapon_deg": 66,
+      "foot_y": 488,
+      "weapon_layer": "front"
+    }
+  }
+}

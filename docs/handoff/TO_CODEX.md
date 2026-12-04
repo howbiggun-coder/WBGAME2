@@ -7,21 +7,21 @@
 ### [APPROVED / 製作人最新最高優先] `SHOWDOWN-AB`：2D 上限 (A) vs Blender 4.5 3D 上限 (B) 實機對決樣板間
 
 - **狀態**：`製作人正式拍板啟動（取代舊草稿階段，全力對決角色 A vs B 上限並驗證「選 1」公會屋立牌舞台！）`
-- **背景與重要肯定**：
-  1. 製作人已鎖定 **「鏡頭與建築＝選 1」**（固定 45° 等角可縮放視角＋真 3D 起伏地形石階＋手繪建築立牌配隱形 3D 陰影投影盒與地基碰撞體）。
-  2. 製作人對 Codex 團隊剛做出 `DEMO-STYLE-B` 鐘樓場景的能力高度肯定，並決定將剛驗證成功的 **Banana 精簡 RO 提示詞模板**（已更新入 [07_ART_AND_IMAGE_GEN_SPEC.md](file:///f:/WBGAME2/docs/knowledge_base/07_ART_AND_IMAGE_GEN_SPEC.md) 三之二節與 [docs/references/banana_pack/](file:///f:/WBGAME2/docs/references/banana_pack/)）交給 Codex 美術組使用！
-  3. 完整鎖死契約書見：**[CHAR_AB_SHOWDOWN_SPEC.md](file:///f:/WBGAME2/docs/design/CHAR_AB_SHOWDOWN_SPEC.md)**（必讀！）。
+- **【最高優先急件更新｜更換 SSR 商業級武士刀新女主角】**：
+  1. 製作人明確退件並全面作廢舊版橘髮女騎士（`knight_5dir.jpg`、`HEROINE_STYLE_ANCHOR.jpg`、`heroine_face_uv_ref.jpg`）與銀紋長劍！**嚴禁在任何 2D 圖、3D 模型或影片中殘留任何舊女騎士素材！**
+  2. 新鎖定唯一女主角：**SSR 和風武士刀劍姬**（詳見總調度新核准原畫 [ssr_katana_heroine_sheet.jpg](file:///f:/WBGAME2/docs/references/ssr_katana/ssr_katana_heroine_sheet.jpg) 與平光對稱臉部 [ssr_katana_face_uv.jpg](file:///f:/WBGAME2/docs/references/ssr_katana/ssr_katana_face_uv.jpg)）——銀白漸層淡櫻紫長髮、金櫻紅穗髮飾、紅寶石琥珀眸、象牙白＋深靛藍金雲紋和風羽織、紅金緞帶腰封與背後大結＋金編繩流蘇、白蕾絲百褶戰裙、銀金護腕、黑金扣長靴，**唯一武器＝武士刀**！
+  3. 完整鎖死契約書見已更新之：**[CHAR_AB_SHOWDOWN_SPEC.md](file:///f:/WBGAME2/docs/design/CHAR_AB_SHOWDOWN_SPEC.md)**（必先 `git fetch origin && git merge origin/main` 拉取最新契約與新原畫再動工！）。
 - **分派明細（嚴守各自專職對話、目錄白名單與獨立 Worktree）**：
   1. **`WBGAME2 美術圖片組`（Thread `01a242c9-46f3-7000-986f-bdfb15a9e273`，Worktree `../WBGAME2-wt-showdown-art`，分支 `feat/showdown-ab-art`）**：
-     - 依 `CHAR_AB_SHOWDOWN_SPEC.md` 第二、三、四節：
-       - 將製作人 7 張 `docs/references/banana_pack/` 精品圖潔淨去背／轉為規範 PNG 存入 `assets/textures/showdown/` 與 `assets/sprites/showdown/`（`grass_olive.png`、`guild_hall.png`、`leaf_cluster_a/b.png`、`wildflower_a/b.png`）。
-       - 套用 `07` 號新增 Banana 簡潔模板產出配套 `tree_bark_ro.png`、`cobble_plaza_ro.png`、`stone_stair_ro.png`。
-       - **方案 A（2D 上限，商業成品級標準）**（`assets/sprites/showdown/char_2d/` ＋ `rig_anchors.json`）：5 方向（0°/45°/90°/135°/180°）**空手**精緻 RO 女騎士（待機＋4 格走路＋3 格三拍揮砍攻擊），以及由總調度審核通過之 [weapons_sword_katana_ref.jpg](file:///f:/WBGAME2/docs/references/banana_pack/weapons_sword_katana_ref.jpg) 精切去背產出銀紋長劍 `weapon_sword_2d.png` 與武士刀 `weapon_katana_2d.png`（嚴禁白邊與浮空）。
-       - **方案 B（3D 貼圖，商業成品級標準）**：由總調度審核通過之 [heroine_face_uv_ref.jpg](file:///f:/WBGAME2/docs/references/banana_pack/heroine_face_uv_ref.jpg) 轉製 `assets/textures/showdown/char_3d/heroine_face.png`（512×512），並繪製精緻百褶飾邊 `heroine_outfit.png`（1024×1024）供 Blender 4.5 模型貼皮。
+     - 立即丟棄先前舊女騎士草稿，改用新核准 [ssr_katana_heroine_sheet.jpg](file:///f:/WBGAME2/docs/references/ssr_katana/ssr_katana_heroine_sheet.jpg) 與 [ssr_katana_face_uv.jpg](file:///f:/WBGAME2/docs/references/ssr_katana/ssr_katana_face_uv.jpg)：
+     - 環境資產續用製作人 6 張 `docs/references/banana_pack/`（`grass_olive.png`、`guild_hall.png`、`leaf_cluster_a/b.png`、`wildflower_a/b.png`）與配套 `tree_bark_ro.png`、`cobble_plaza_ro.png`、`stone_stair_ro.png`。
+     - **方案 A（2D 上限，SSR 商業成品級）**（`assets/sprites/showdown/char_2d/` ＋ `rig_anchors.json`）：5 方向（0°/45°/90°/135°/180°）產出 SSR 和風武士刀劍姬的 `idle`、`walk`（4～6 格）、**武士刀三拍普攻 `attack`**（3～4 格）與 **武士刀技能 `skill`「櫻吹雪・居合弧月斬」**（4～6 格），加上潔淨去背 `weapon_katana_2d.png`（不做銀劍、不留白邊、不浮空）；人物圖面必須帶細緻和風布紋、裙擺皮革微做舊層次與金線刺繡質感，**嚴禁平板純色填充**，將搭配 Gemini `char_2d_commercial.gdshader` 呈現 HD-2D 浮雕輪廓光與金屬反光！
+     - **方案 B（3D 貼圖，SSR 商業成品級）**：直接將 [ssr_katana_face_uv.jpg](file:///f:/WBGAME2/docs/references/ssr_katana/ssr_katana_face_uv.jpg) 精轉為 `assets/textures/showdown/char_3d/heroine_face.png`，並依新 5 方向立繪重繪最高精細度 `heroine_outfit.png`（建議 2048×2048、至少 1024×1024，含細緻織布紋理、靴邊與下襬微做舊層次、金雲紋刺繡、紅金背後大結與流蘇、白蕾絲滾邊與銀白淡紫長髮絲紋）供 Blender 4.5 與 Gemini 升級版 `anime_3d_char.gdshader` 呈現商業成品光影。
   2. **`WBGAME2 系統工程組`（Thread `01a242c9-6719-7660-b719-e4048a127aeb`，Worktree `../WBGAME2-wt-showdown-sys`，分支 `feat/showdown-ab-sys`）**：
-     - 呼叫本機已安裝之 **`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`** 以自動化 Python 腳本建置真正雕塑級 3.3 頭身二次元 3D 女騎士 `assets/models/showdown/heroine_3d.glb`（平滑細分頭身＋多片立體長髮＋百褶裙＋骨骼 `Armature`＋`WeaponHand.R` 掛點＋`Idle`/`Walk`/`Attack` 三段平滑動畫），以及 3D 銀紋劍 `weapon_sword_3d.glb` 與 3D 武士刀 `weapon_katana_3d.glb`（**嚴禁再用 Godot 方塊圓球充數！**）。
-     - 建置獨立舞台場景 `scenes/char_ab_showdown.tscn`、`scripts/world/char_ab_showdown.gd`、`試看_2D與3D角色上限對決.bat`：用製作人 Banana 公會屋配隱形 3D 陰影投影盒與碰撞體＋屋後淡出、3D 彎曲樹幹配 16～24 片 `leaf_cluster_b.png`、自然橄欖綠起伏草坡與石階，實現 `[T]` 同步轉圈看每一面、`[Q]/[E]` 切角、`[1]` 走路、`[2]` 攻擊、`[K]` 換武士刀、`[L]` 轉太陽，並在隔離整合副本接上 Gemini Shader（`assets/shaders/showdown/*.gdshader`）通過 `--import --quit`、`-- --verify-showdown-ab` 6 張實機圖，以及 **`-- --record-showdown-ab` ＋ `ffmpeg` 輸出 30fps `1280×720` H.264 `showdown_ab_commercial_demo.mp4` 完整 5 段影片（含上斜坡打怪與人物繞公會屋走一整圈）**！
-     - **嚴格退件紅線**：製作人已授與總調度「未達商業成品水準直接打回重做」權限，請務必逐格特寫檢查過關再交件！
+     - 立即拉取最新 `origin/main`，並呼叫本機 **`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`** 重新雕塑並匯出 **SSR 武士刀劍姬 `assets/models/showdown/heroine_3d.glb`** 與 **唯一武器 `weapon_katana_3d.glb`**（含完整分縷長髮＋金櫻髮飾＋寬袖羽織＋背後大蝴蝶結＋蕾絲百褶裙＋金扣長靴＋`Armature`＋`Idle`/`Walk`/`Attack`/`Skill` 四段流暢動畫），**按部位分設獨立材質球以對應 Gemini `anime_3d_char.gdshader` 的 `material_mode`**（`0`=服飾布料與做舊皮革、`1`=臉/肌膚、`2`=長髮天使光環、`3`=精鋼武士刀與彫金圓鍔），**嚴禁殘留舊女騎士與銀劍**。
+     - 建置獨立舞台場景 `scenes/char_ab_showdown.tscn`、`scripts/world/char_ab_showdown.gd`、`試看_2D與3D角色上限對決.bat`：用製作人 Banana 公會屋配隱形 3D 陰影投影盒與碰撞體＋屋後淡出、3D 彎曲樹幹配 16～24 片 `leaf_cluster_b.png`、自然橄欖綠起伏草坡與石階；**場景 `WorldEnvironment` 必開 ACES Filmic、柔和 Bloom/Glow、SSAO／接觸陰影與浮動光塵**，2D 掛載 Gemini `char_2d_commercial.gdshader`，走路帶腳步微塵、普攻帶銀白揮砍殘影（Slash Trail）、`[3]/[R]` 技能觸發 **`katana_skill_vfx.gdshader`＋`GPUParticles3D` 櫻花瓣爆發＋45ms 頓幀打擊回饋**。
+     - 必須**等待並拉取 Gemini 動作與特效組更新後之 `feat/showdown-ab-shaders`（全部 5 支正式 Shader）** 整合入隔離副本後，再執行 `--import --quit`、`-- --verify-showdown-ab` 6 張實機圖，以及 **`-- --record-showdown-ab` ＋ `ffmpeg` 輸出 30fps `1280×720` H.264 `showdown_ab_commercial_demo.mp4` 完整 5 段影片**（`ffprobe` 驗證）！
+     - **嚴格退件紅線**：製作人已明確要求看到「**加入光影特效、做舊磨損與服裝微紋理的真正商業成品**」，絕不接受只會動卻無質感的半成品，總調度將逐張檢視特寫並直接退回未達標之品項！
 
 ---
 

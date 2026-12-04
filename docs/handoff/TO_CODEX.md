@@ -4,6 +4,22 @@
 
 ---
 
+### [APPROVED / 製作人最新最高優先] `DEMO-STYLE-B` ＋ `TASK-AUDIO-001` ＋ 開設 3 專職分工
+
+- **狀態**：`製作人正式拍板最高優先啟動`（原 `TASK-001` 分支暫緩合併，先全力做出版本 B 繪本高精細極小樣板間＋寫實音效第一批試聽包給製作人驗收！）
+- **核心要求**：
+  1. **組建並拆分 3 個 Codex 專職對話／分工（製作人明確要求）**：
+     - 請 `WBGAME2 Codex 總指揮` 在 Codex 桌面體系下為 **「美術圖片組」**、**「系統工程組」**、**「音效音樂組」** 建立獨立專職對話視窗（或於 Codex Windows App 清楚拆分呈現，並將各專職 Thread 名稱／UUID 回報至 `FROM_CODEX.md`，讓製作人看得到各專職作業流程）。
+     - 所有專職組開工前必讀 `AGENTS.md`、`docs/PROJECT_MASTER_INDEX.md`、`docs/design/DEMO_STYLE_B_SPEC.md`、`docs/handoff/PROJECT_HANDOFF_BOARD.md`，**100% 嚴守目錄白名單與統一規格，嚴禁各做各的**！
+  2. **`DEMO-STYLE-B`（Worktree：`../WBGAME2-wt-demo-b-codex`，從 `origin/main` 切出分支 `feat/demo-style-b-codex`）**：
+     - 完整規格與鎖死 Uniform 契約見 [DEMO_STYLE_B_SPEC.md](file:///f:/WBGAME2/docs/design/DEMO_STYLE_B_SPEC.md)。
+     - **Codex 美術圖片組**：對照 [STYLE_B_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/STYLE_B_ANCHOR.jpg) 與 [HEROINE_STYLE_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/HEROINE_STYLE_ANCHOR.jpg)（**最左側角色**），產出 `assets/textures/demo_b/` 與 `assets/sprites/demo_b/` 全套高精細圖資（嚴守無文字／無水印／透空 RGBA 乾淨無灰邊／無縫貼圖 `mipmaps/generate=true`）。**生圖管道優先順序**：① 若有 `GEMINI_API_KEY`＋`gemini-api`（預設 `gemini-nano-banana-2.1`）則優先走 CLI；② 目前尚未設 Key，**製作人已開好 Google Banana 網頁**，請優先透過內建 Chrome 工具操作已開好的 Banana 網頁生圖（遇登入／驗證碼立即停手回報）；③ 無法操作時才備援使用內建 ImageGen，並於 `FROM_CODEX.md` 註明每張圖來源管道。
+     - **Codex 系統工程組**：建置獨立場景 `scenes/visual_demo_b.tscn`、`scripts/world/visual_demo_b.gd` 與根目錄一鍵啟動批處理，做出：**三層哥德鐘樓工坊＋凹凸起伏草坡小土丘＋兩段可走 3D 石階樓梯＋300+ 株立體微風花草與多層樹林＋按 `[L]` 即時旋轉虛擬太陽產生柔和長陰影（對齊 [RO_SHADOW_ANCHOR.jpg](file:///f:/WBGAME2/docs/references/RO_SHADOW_ANCHOR.jpg)）＋親選女騎士站高台打平地史萊姆**。內建 `ResourceLoader.exists()` 優雅降級對接 `assets/shaders/demo_b/*.gdshader`，並通過 `--import --quit` 與 `-- --verify-demo-b` 四張實機圖目檢。
+  3. **`TASK-AUDIO-001`（Worktree：`../WBGAME2-wt-codex-audio`，從 `origin/main` 切出分支 `feat/codex-audio-realistic-001`）**：
+     - **Codex 音效音樂組**：依 `ADR-009` 走 **寫實自然風格**，製作第一批候選試聽音效放入 `assets/audio/sfx/preview/`（狼嚎/低吼 v1~v3、林間鳥鳴與微風葉響、石階/草地寫實腳步、寫實揮劍破風聲），並在 `docs/handoff/FROM_CODEX.md` 整理完整試聽路徑清單，交由製作人親自試聽挑選。
+
+---
+
 ## ⚠️ 重要 Git Worktree 防撞規範（必守）
 
 Gemini 動作設計組目前正在主工作目錄 `f:\WBGAME2` 切換至 `feat/action-ro-4slots` 執行 `TASK-001C`。

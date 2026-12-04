@@ -21,11 +21,12 @@
 
 | 工單編號 | 負責專職組 | 任務摘要 | 分支名稱 | 目前狀態 | 交接對象 / 備註 |
 |---|---|---|---|---|---|
-| **`TASK-001A`** | **Codex 美術圖片組** | 重繪 RO 高精細微像素手繪地表（1024×1024）＋帶精緻手繪線條修飾之建築與 4 掛點裝備貼圖＋確認 `mipmaps/generate=true` | `feat/codex-art-ro-task001`（Worktree） | `已透過 codex queue 派發至 Codex Windows App（執行中）` | Thread UUID: `01a24220-ed1e-7c81-9ad0-cf9abd51a1c1`；完成後寫入 `FROM_CODEX.md` 交 Gemini 質檢組驗收 |
-| **`TASK-001B`** | **Codex 系統工程組** | 取消 `scenes/main.tscn` 的 `stretch_shrink = 2` 改原生高清渲染、修正視口座標換算，並更新 `pixel_mat.gd` 描邊色為 `#2A1F2D` | `feat/codex-sys-ro-hd`（Worktree） | `已透過 codex queue 派發至 Codex Windows App（執行中）` | Thread UUID: `01a24220-ed1e-7c81-9ad0-cf9abd51a1c1`；嚴禁碰 `player_visual.gd` 與 Shader |
-| **`TASK-001C`** | **Gemini 動作與技能特效組** | 讀完 `06B` 強制實戰教程，實作 RO 柔和貼圖濾波/細外框 Shader、`enemy_visuals.gd` 細描邊統一，以及 `player_visual.gd` 對齊 4 掛點外觀（身體維持精緻職業固定服裝） | `feat/action-ro-4slots` | `已核准開工（執行中）` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`（含 `enemy_visuals.gd` 細描邊一致性） |
+| **`DEMO-STYLE-B` (Shader)** | **Gemini 動作與技能特效組** | 依 `DEMO_STYLE_B_SPEC.md` 實作 `assets/shaders/demo_b/` 下 5 支繪本光影／微風／2.5D 收影 Shader | `feat/demo-style-b-shaders` | `已派發開工` | ID: `df74a57b-2163-4fe1-a155-99cdbbcd03be`（完工勿自行合併 `main`） |
+| **`DEMO-STYLE-B` (美術+系統)** | **Codex 美術圖片組 ＋ 系統工程組** | 依 `STYLE_B_ANCHOR.jpg` 與 `HEROINE_STYLE_ANCHOR.jpg`（左款）製作極小實機樣板間（鐘樓/山坡/樓梯/搖曳花草/虛擬太陽長陰影） | `feat/demo-style-b-codex`（Worktree） | `已派發開工（含開 3 專職指令）` | 透過 `WBGAME2 Codex 總指揮` 拆分專職管理並提交於獨立 worktree |
+| **`TASK-AUDIO-001`** | **Codex 音效音樂組** | 依 `ADR-009` 寫實風格製作第一批候選試聽包（狼叫/鳥鳴/腳步/揮劍）存於 `assets/audio/sfx/preview/` | `feat/codex-audio-realistic-001`（Worktree） | `已派發開工` | 產出試聽清單交製作人親自試聽拍板 |
+| **`TASK-001A/B/C`** | **各組（基礎 RO 高清版）** | A(`9cd6d7d`)＋B(`f196b57`)＋C(`5fe6b8d`) 已通過 `QA-001` 整合審查 | `feat/codex-art-ro-task001` 等 | `已完成審查，暫緩合併` | 待 `DEMO-STYLE-B` 樣板間經製作人拍板後決定是否整併 |
 | **`TASK-000`** | **Gemini 劇情與整體玩法組** | 待命中（待接手設計職業體系、主城～野外世界觀與自動掛機券數值） | — | `待命中` | ID: `a252866e-70c6-40cb-a1e2-7857cd001e64` |
-| **`QA-001`** | **Gemini Codex 對接與質檢組** | 待命中（準備審查 `TASK-001A/B` 產出之 RO 美術圖與高清截圖） | — | `待命中` | ID: `701e0106-4a7a-40c4-97ee-91ad2f3e351e` |
+| **`QA-001`** | **Gemini Codex 對接與質檢組** | 待命中（剛完成 `TASK-001` 三合一質檢，準備接手整合審查 `DEMO-STYLE-B`） | — | `待命中` | ID: `701e0106-4a7a-40c4-97ee-91ad2f3e351e` |
 
 ---
 
